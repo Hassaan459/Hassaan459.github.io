@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hassaan Tariq</title>
+  <meta name="description" content="Hassaan Tariq, computer science student. Builder of FixForFlex, a browser extension for the FAST FLEX portal, and AllClear, a blind-zone warning system for reversing cameras.">
+  <meta property="og:title" content="Hassaan Tariq">
+  <meta property="og:description" content="I fix the software people put up with. FixForFlex and AllClear.">
+  <meta property="og:image" content="assets/img/allclear-demo-poster.jpg">
+  <meta name="theme-color" content="#f2f3f1">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317191c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23f2f3f1' text-anchor='middle'%3EHT%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="top__name" href="#">Hassaan Tariq</a>
+      <nav aria-label="Sections">
+        <a href="#fixforflex">FixForFlex</a>
+        <a href="#allclear">AllClear</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <h1 id="hero-title">I fix the software people put up&nbsp;with.</h1>
+        <p class="hero__lede">I'm a computer science student at FAST&#8209;NUCES. I build tools that make everyday software clearer and safer, from my university's student portal to the camera behind a car.</p>
+      </div>
+
+      <figure class="compare" id="compare">
+        <div class="compare__stage" aria-hidden="true">
+          <div class="compare__scaler">
+            <!-- BEFORE: the stock portal -->
+            <div class="screen screen--old">
+              <div class="old__top">
+                <span class="old__logo">FLEX</span>
+                <span class="old__menu">&#9776;</span>
+                <span class="old__user">Ali Ahmed &#9662;</span>
+              </div>
+              <div class="old__body">
+                <aside class="old__side">
+                  <i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </aside>
+                <div class="old__main">
+                  <div class="old__crumb">Home &nbsp;-&nbsp; Student Marks</div>
+                  <div class="old__portlet">
+                    <div class="old__head">Student Marks <select tabindex="-1"><option>Fall 2026</option></select></div>
+                    <div class="old__tabs"><b>CL2001</b><b class="on">CS2001</b><b>CS3004</b><b>EE1005</b><b>EL1005</b><b>MT1004</b><b>SS1019</b><b>SS1021</b></div>
+                    <div class="old__course">CS2001-Data Structures(BCS-3A)</div>
+                    <div class="old__acc">Assignment <span>+</span></div>
+                    <table class="old__table">
+                      <tr><th>Assignment #</th><th>Weightage</th><th>Obtained Marks</th><th>Total Marks</th><th>Average</th><th>Std Dev</th><th>Minimum</th><th>Maximum</th></tr>
+                      <tr><td>1</td><td>2.5</td><td>9</td><td>10</td><td>7.21</td><td>1.94</td><td>2</td><td>10</td></tr>
+                      <tr><td>2</td><td>2.5</td><td>19</td><td>20</td><td>14.6</td><td>3.52</td><td>4</td><td>20</td></tr>
+                      <tr><td>3</td><td>5</td><td>27</td><td>30</td><td>21.08</td><td>5.17</td><td>0</td><td>30</td></tr>
+                      <tr class="tot"><td>Total</td><td>10</td><td>55</td><td>60</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                    </table>
+                    <div class="old__acc">Quiz <span>+</span></div>
+                    <div class="old__acc">Sessional-I <span>+</span></div>
+                    <div class="old__acc">Sessional-II <span>+</span></div>
+                    <div class="old__acc">Grand Total Marks <span>+</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AFTER: with FixForFlex -->
+            <div class="screen screen--new" id="compare-new">
+              <div class="new__top">
+                <span class="new__logo"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 3l6 14M9 3l3 7M15 2l-3 15" stroke="#A6CE39" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>FLEX</span>
+                <span class="new__term">Fall 2026</span>
+                <span class="new__user"><span class="new__btn">Light</span>Ali Ahmed</span>
+              </div>
+              <div class="new__body">
+                <aside class="new__side">
+                  <span class="h">Academics</span>
+                  <span>Home</span><span>Attendance</span><span class="on">Marks</span><span>Transcript</span><span>Grade Report</span><span>Study Plan</span>
+                  <span class="h">Fees</span>
+                  <span>Fee Challan</span><span>Fee Details</span>
+                </aside>
+                <div class="new__main">
+                  <div class="new__panel">
+                    <div class="new__head"><b>Student Marks</b><span class="new__tabs"><i>CL2001</i><i class="on">CS2001</i><i>CS3004</i><i>EE1005</i><i>EL1005</i><i>MT1004</i></span></div>
+                    <div class="new__course">CS2001-Data Structures (BCS-3A) <span class="new__btn">Grade chart</span><span class="new__btn new__btn--on">Grade Planner</span></div>
+                    <div class="new__total">
+                      <div class="new__stat new__stat--big"><small>Your total</small><b><em>42.26</em> / 50</b><small>84.5% so far</small></div>
+                      <div class="new__stat"><small>Class average</small><b>34.12</b><small class="good">You're 8.14 above</small></div>
+                      <div class="new__stat"><small>Class min / max</small><b>11.40 / 48.90</b></div>
+                      <div class="new__stat"><small>Estimated grade</small><b class="grade">A-</b></div>
+                    </div>
+                    <div class="new__row"><span>Assignment</span><span><b>9.13</b> / 10.00 <i>91%</i></span></div>
+                    <div class="new__row"><span>Quiz</span><span><b>7.63</b> / 10.00 <i>76%</i></span></div>
+                    <div class="new__row"><span>Sessional-I</span><span><b>12.30</b> / 15.00 <i>82%</i></span></div>
+                    <div class="new__row"><span>Sessional-II</span><span><b>13.20</b> / 15.00 <i>88%</i></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="compare__line" id="compare-line"><span class="compare__grip"></span></div>
+          <span class="compare__tag compare__tag--new">With FixForFlex</span>
+          <span class="compare__tag compare__tag--old">FLEX as it ships</span>
+        </div>
+        <label class="visually-hidden" for="compare-range">How much of the page shows FixForFlex</label>
+        <input class="compare__range" id="compare-range" type="range" min="0" max="100" value="0">
+        <figcaption>Drag across the page to see what FixForFlex changes. Student data shown is made up.</figcaption>
+      </figure>
+    </section>
+
+    <!-- FixForFlex -->
+    <section class="project wrap" id="fixforflex" aria-labelledby="fff-title">
+      <div class="project__head">
+        <img src="assets/img/fixforflex-icon.png" width="56" height="56" alt="">
+        <div>
+          <h2 id="fff-title">FixForFlex</h2>
+          <p class="project__what">A browser extension that rebuilds FLEX, the student portal at FAST&#8209;NUCES. Live on the Chrome Web Store and Firefox Add&#8209;ons.</p>
+        </div>
+        <div class="project__links">
+          <a class="btn" href="https://chromewebstore.google.com/detail/fixforflex/lpoiadgibcikiljlhhaampdcbdnjicga" target="_blank" rel="noopener">Add to Chrome</a>
+          <a class="btn btn--quiet" href="https://addons.mozilla.org/addon/fixforflex/" target="_blank" rel="noopener">Add to Firefox</a>
+        </div>
+      </div>
+
+      <div class="fff">
+        <div class="fff__copy">
+          <p class="big">Every student checks FLEX for marks, attendance and grades. It lists raw numbers and leaves the maths to you. FixForFlex does the maths and puts the answer first.</p>
+          <dl class="facts">
+            <div><dt>Marks</dt><dd>Correct course totals and grand totals, with where you stand against the class average, minimum and maximum.</dd></div>
+            <div><dt>Grade planner</dt><dd>Type marks for exams you haven't taken and watch your total and estimated grade change.</dd></div>
+            <div><dt>Attendance</dt><dd>How many absences you have left in each course before it becomes a problem.</dd></div>
+            <div><dt>Transcript</dt><dd>What-if SGPA and CGPA, a target CGPA, and the effect of retaking a course.</dd></div>
+            <div><dt>Alerts</dt><dd>An optional notification when your marks change, even while FLEX is closed.</dd></div>
+            <div><dt>Privacy</dt><dd>No server, no analytics. Everything runs in your browser and only talks to FLEX.</dd></div>
+          </dl>
+        </div>
+
+        <form class="planner" id="planner" aria-labelledby="planner-title" onsubmit="return false">
+          <div class="planner__head">
+            <h3 id="planner-title">Try the grade planner</h3>
+            <p>Change any mark, or enter a final exam score.</p>
+          </div>
+          <div class="planner__rows">
+            <label class="prow"><span>Assignment</span><input inputmode="decimal" data-max="10" value="9.13"><span class="of">/ 10</span></label>
+            <label class="prow"><span>Quiz</span><input inputmode="decimal" data-max="10" value="7.63"><span class="of">/ 10</span></label>
+            <label class="prow"><span>Sessional I</span><input inputmode="decimal" data-max="15" value="12.3"><span class="of">/ 15</span></label>
+            <label class="prow"><span>Sessional II</span><input inputmode="decimal" data-max="15" value="13.2"><span class="of">/ 15</span></label>
+            <label class="prow"><span>Final exam</span><input inputmode="decimal" data-max="50" placeholder="Not taken"><span class="of">/ 50</span></label>
+          </div>
+          <div class="planner__out" aria-live="polite">
+            <div class="planner__total"><span class="n" id="p-total">42.26</span><span class="d" id="p-of">/ 50</span></div>
+            <div class="planner__grade"><span class="g" id="p-grade">A-</span><span class="pct" id="p-pct">84.5% so far</span></div>
+          </div>
+          <p class="planner__need" id="p-need"></p>
+        </form>
+      </div>
+
+      <div class="shots">
+        <figure><img src="assets/img/1-marks-dark.webp" width="1280" height="800" loading="lazy" alt="FixForFlex Marks page in dark mode, showing a grand total of 42.26 out of 50 against a class average of 34.12."><figcaption>Marks, dark mode</figcaption></figure>
+        <figure><img src="assets/img/4-attendance-light.webp" width="1280" height="800" loading="lazy" alt="FixForFlex Attendance page showing 79% attendance and that no absences are left in the course."><figcaption>Attendance, with absences left</figcaption></figure>
+        <figure><img src="assets/img/5-popup.webp" width="1280" height="800" loading="lazy" alt="The FixForFlex toolbar popup with switches for notifications, staying signed in and dark mode."><figcaption>Toolbar popup</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- AllClear -->
+    <section class="ac" id="allclear" aria-labelledby="ac-title">
+      <div class="wrap">
+        <div class="ac__film">
+          <video id="ac-loop" src="assets/video/allclear-loop.mp4" poster="assets/img/allclear-loop-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="AllClear's processed reversing-camera footage. A pedestrian walks into the car's path and the banner changes from Clear to Warning to Stop."></video>
+          <button class="ac__pause" id="ac-pause" type="button" aria-pressed="false">Pause</button>
+        </div>
+
+        <div class="project__head project__head--dark">
+          <div>
+            <h2 id="ac-title">AllClear</h2>
+            <p class="project__what">Turns a reversing camera into a warning system that knows the difference between something near the car and something in its way.</p>
+          </div>
+          <div class="project__links">
+            <button class="btn btn--light" type="button" id="open-demo">Watch the full demo <span class="btn__meta">38 s</span></button>
+          </div>
+        </div>
+
+        <div class="ac__intro">
+          <p class="big">In the US, roughly 50 children are backed over by vehicles every week, most often toddlers between 12 and 23 months old. A backup camera helps you reverse. It doesn't tell you that someone just walked behind the car.</p>
+          <p>AllClear watches the zone behind the car and finds people, pets and bicycles with YOLOv8. ByteTrack follows each one from frame to frame, so it can measure how far away it is and how fast it's closing. The driver gets a warning that grows more urgent as the gap shrinks.</p>
+        </div>
+
+        <ol class="tiers" aria-label="Alert levels, from far to near">
+          <li class="t-clear"><b>Clear</b><span>More than 25 ft</span><small>No sound</small></li>
+          <li class="t-caution"><b>Caution</b><span>12 to 25 ft</span><small>Slow beeping</small></li>
+          <li class="t-warning"><b>Warning</b><span>6 to 12 ft</span><small>Fast beeping</small></li>
+          <li class="t-stop"><b>Stop</b><span>Under 6 ft</span><small>Continuous alarm</small></li>
+        </ol>
+
+        <div class="zone">
+          <div class="zone__copy">
+            <h3>Distance only counts in the car's path</h3>
+            <p>A parked car on the curb can be two feet away and still be harmless. A child standing still behind the bumper is not. AllClear projects the car's path and only raises the alarm for what's inside it.</p>
+            <p>Drag the person around the car, or select them and use the arrow keys.</p>
+            <div class="zone__read" aria-live="polite">
+              <span class="zone__state" id="zone-state">Warning</span>
+              <span id="zone-detail">8 ft behind the car, in its path</span>
+            </div>
+            <label class="zone__sound"><input type="checkbox" id="zone-sound"> Play the alert sound</label>
+          </div>
+          <div class="zone__view">
+            <svg id="zone-svg" viewBox="0 0 400 420" role="group" aria-label="Top-down view behind a reversing car">
+              <defs>
+                <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-width="1" opacity=".18"/></pattern>
+              </defs>
+              <g class="rings" id="zone-rings"></g>
+              <rect id="zone-path" x="160" y="20" width="80" height="320" fill="url(#hatch)" class="path"/>
+              <line x1="160" y1="20" x2="160" y2="340" class="path-edge"/>
+              <line x1="240" y1="20" x2="240" y2="340" class="path-edge"/>
+              <g class="car">
+                <rect x="158" y="340" width="84" height="70" rx="10"/>
+                <rect x="170" y="348" width="60" height="16" rx="3" class="glass"/>
+                <circle cx="200" cy="341" r="3" class="cam"/>
+              </g>
+              <g id="zone-person" class="person" tabindex="0" role="slider" aria-label="Person behind the car" aria-valuetext="">
+                <circle r="22" class="halo"/>
+                <circle r="9" class="body"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="ac__notes">
+          <div>
+            <h3>The hard part was false alarms</h3>
+            <p>Detection was the easy bit. Early versions flagged every car turning through a nearby intersection, because for a moment it looked like it was getting closer. On distance and speed alone, a car turning past you and a car heading for you look the same.</p>
+            <p>What separates them is the line they take. A car that's really bearing down on you stays lined up with your path as it approaches; one that's turning slides sideways across the view. AllClear only treats an approaching car as a threat when both are true.</p>
+          </div>
+          <div>
+            <h3>Keeping track through a blink</h3>
+            <p>When someone is briefly hidden behind a passing car, the detector loses them for a few frames. With ByteTrack's default settings that gap is enough for them to come back as a brand new object. I doubled how long a lost track is kept alive, so they keep their identity.</p>
+            <pre class="code" aria-label="Tracker configuration change"><code><span class="c"># allclear_bytetrack.yaml</span>
+tracker_type: bytetrack
+track_buffer: <del>30</del> <ins>60</ins>  <span class="c"># about 2 s at 30 fps</span></code></pre>
+            <p class="result"><b>10 of 10</b> test clips gave the correct result.</p>
+          </div>
+        </div>
+        <p class="ac__stack">Python, YOLOv8 and ByteTrack. Built with AI-assisted development.</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <img class="contact__photo" src="assets/img/hassaan.webp" width="800" height="1000" loading="lazy" alt="Hassaan Tariq in a grey double-breasted suit.">
+      <div class="contact__text">
+      <h2 id="contact-title">Have something that needs fixing?</h2>
+      <p>I'm open to internships, collaborations and good problems.</p>
+      <a class="contact__mail" href="mailto:hassaantariq789@gmail.com">hassaantariq789@gmail.com</a>
+      <ul class="contact__links">
+        <li><a href="https://github.com/Hassaan459" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/Hassaan459/FixForFlex" target="_blank" rel="noopener">FixForFlex source</a></li>
+      </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <span>&copy; 2026 Hassaan Tariq</span>
+    <span>FixForFlex is unofficial and not affiliated with FAST&#8209;NUCES.</span>
+  </footer>
+
+  <dialog class="demo" id="demo" aria-labelledby="demo-title">
+    <div class="demo__bar">
+      <h2 id="demo-title">AllClear demo: three clips, raw footage then AllClear's output</h2>
+      <button type="button" class="demo__close" id="close-demo">Close</button>
+    </div>
+    <video id="demo-video" src="assets/video/allclear-demo.mp4" poster="assets/img/allclear-demo-poster.jpg" controls playsinline preload="none"></video>
+  </dialog>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
