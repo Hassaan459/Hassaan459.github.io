@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hassaan Tariq</title>
-  <meta name="claude:search" content="A dark, cinematic personal portfolio home page for a computer science student. A huge name sits over a portrait, then a list of projects shows a floating preview image under the cursor, followed by an about section and contact details.">
-  <meta name="description" content="Hassaan Tariq, computer science student at FAST-NUCES. I build FixForFlex, AllClear and TypeTracker.">
+  <meta name="claude:search" content="A dark, cinematic personal portfolio home page for a computer science student. A huge name beside a magazine-cover portrait with a thin detection box around the person, then a short introduction with skills, a large link to the projects and contact details.">
+  <meta name="description" content="Hassaan Tariq, BSCS student at FAST NUCES Islamabad. I build FixForFlex, AllClear and TypeTracker.">
   <meta property="og:title" content="Hassaan Tariq">
   <meta property="og:description" content="I fix the software people put up with.">
   <meta property="og:image" content="assets/img/hassaan.webp">
@@ -25,56 +25,56 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="name">
-      <img class="hero__photo" src="assets/img/hassaan.webp" width="800" height="1000" alt="Hassaan Tariq in a grey double-breasted suit.">
-      <div class="hero__text wrap">
+    <section class="cover wrap" aria-labelledby="name">
+      <figure class="cover__photo">
+        <img src="assets/img/hassaan.webp" width="800" height="1000" alt="Hassaan Tariq in a grey double-breasted suit, standing in a dim hall.">
+        <span class="detect" aria-hidden="true"><i class="detect__tag">person 0.97</i></span>
+      </figure>
+      <div class="cover__text">
         <h1 id="name"><span class="line"><span>Hassaan</span></span><span class="line"><span>Tariq</span></span></h1>
-        <div class="hero__sub">
-          <p>Computer science student at FAST&#8209;NUCES. I fix the software people put up&nbsp;with.</p>
+        <p class="cover__line">I build the fix for software people put up&nbsp;with.</p>
+        <p class="cover__meta">BSCS, FAST NUCES Islamabad</p>
+        <div class="cover__cta">
           <a class="btn btn--solid" href="projects.html">See my projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
         </div>
       </div>
     </section>
 
-    <section class="say" id="say" aria-label="What I do">
-      <div class="say__frame">
-        <p class="say__text wrap"><span>I</span> <span>notice</span> <span>the</span> <span>small,</span> <span>daily</span> <span>annoyances</span> <span>in</span> <span>software</span> <span>and</span> <span>build</span> <span>the</span> <span>fix</span> <span>myself.</span></p>
+    <section class="intro wrap" aria-labelledby="about-title">
+      <h2 class="visually-hidden" id="about-title">About</h2>
+      <p class="intro__lead rise">I'm a computer science student. I notice the small, daily annoyances in software and build the fix&nbsp;myself.</p>
+      <div class="intro__cols rise">
+        <p>So far that has meant rebuilding my university's student portal, now used by <span data-stat="users">160+</span> students, teaching a backup camera to tell what's actually in the car's path, and making a typing coach that remembers your mistakes.</p>
+        <dl class="bio">
+          <div><dt>Studying</dt><dd>BSCS, FAST NUCES ISB</dd></div>
+          <div><dt>Skills</dt><dd>
+            <ul class="skills">
+              <li>JavaScript</li><li>HTML &amp; CSS</li><li>Python</li><li>YOLOv8</li><li>ByteTrack</li><li>PySide6 (Qt)</li><li>SQLite</li><li>Browser extensions (Manifest&nbsp;V3)</li><li>Git</li>
+            </ul>
+          </dd></div>
+        </dl>
       </div>
-    </section>
-
-    <section class="lead-out wrap" aria-labelledby="lead-title">
-      <h2 class="visually-hidden" id="lead-title">Projects</h2>
-      <p class="lead-out__proof"><b>FixForFlex</b> is used by <b data-stat="users">160+</b> students. <b>AllClear</b> called 10 out of 10 test clips right. <b>TypeTracker</b> finds your weakest keys.</p>
-      <a class="lead-out__go" href="projects.html"><span>See my projects</span></a>
-    </section>
-
-    <section class="about wrap rise" aria-labelledby="about-title">
-      <div>
-        <h2 class="sec-title" id="about-title">About</h2>
-        <p class="about__lead">A portal that makes students do their own maths. A backup camera that shows a child but doesn't warn you. A typing test that forgets your mistakes. <span>Each one bugged me enough to rebuild it.</span></p>
-      </div>
-      <dl class="skills">
-        <div><dt>Studying</dt><dd>BS Computer Science, FAST&#8209;NUCES</dd></div>
-        <div><dt>Browser extensions</dt><dd>JavaScript, Manifest V3, Chrome Web Store and Firefox Add&#8209;ons releases</dd></div>
-        <div><dt>Computer vision</dt><dd>Python, YOLOv8, ByteTrack, object tracking and trajectory analysis</dd></div>
-        <div><dt>Desktop apps</dt><dd>Python, PySide6 (Qt), SQLite, Windows packaging</dd></div>
-      </dl>
+      <a class="go rise" href="projects.html"><span>See my projects</span></a>
     </section>
 
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title" class="rise">Have something that needs fixing?</h2>
       <p>I'm open to internships, collaborations and good problems.</p>
-      <a class="contact__mail" href="mailto:hassaantariq789@gmail.com">hassaantariq789@gmail.com</a>
-      <ul class="contact__links">
-        <li><a href="https://github.com/Hassaan459" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="projects.html">All projects</a></li>
+      <ul class="reach">
+        <li><a href="mailto:hassaantariq789@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 5.5h18v13H3z M3.5 6l8.5 7 8.5-7"/></svg><span><b>Email</b>hassaantariq789@gmail.com</span></a></li>
+        <li><a href="https://www.linkedin.com/in/hassaan-tariq-774775312/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span><b>LinkedIn</b>hassaan-tariq</span></a></li>
+        <li><a href="https://github.com/Hassaan459" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span><b>GitHub</b>Hassaan459</span></a></li>
       </ul>
     </section>
   </main>
 
   <footer class="foot wrap">
     <span>&copy; 2026 Hassaan Tariq</span>
-    <span>FixForFlex is unofficial and not affiliated with FAST&#8209;NUCES.</span>
+    <ul class="social" aria-label="Elsewhere">
+      <li><a href="https://github.com/Hassaan459" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/hassaan-tariq-774775312/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+    </ul>
   </footer>
   <script src="main.js" defer></script>
 </body>

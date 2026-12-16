@@ -43,18 +43,7 @@
 
   /* ---------- Home ---------- */
   if (page === "home") {
-    requestAnimationFrame(() => setTimeout(() => $(".hero").classList.add("is-in"), 60));
-    const hero = $(".hero");
-    // The name splits apart as the hero scrolls away
-    setTimeout(() => hero.classList.add("is-out"), 1500);
-    const say = $("#say"), words = $$("#say span");
-    const homeFrame = () => {
-      hero.style.setProperty("--hx", clamp(scrollY / innerHeight));
-      const lit = Math.round(range(progress(say), .05, .8) * words.length);
-      words.forEach((w, i) => w.classList.toggle("is-lit", i < lit));
-      requestAnimationFrame(homeFrame);
-    };
-    if (!reduce) requestAnimationFrame(homeFrame);
+    requestAnimationFrame(() => setTimeout(() => $(".cover").classList.add("is-in"), 60));
   }
 
   /* ---------- Projects ring ---------- */
@@ -388,5 +377,97 @@
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
+  }
+
+  /* ---------- TypeTracker: 15-second trial ---------- */
+  if ($("#tt-box")) {
+    const WORDS = ("the be of and a to in he have it that for they with as not on she at by this we you do but from or which one would all will there say who make when can more if no man out other so what time up go about than into could state only new year some take come these know see use get like then first any work now may such give over think most even find day also after way many must look before great back through long where much should well people down own just because good each those feel seem how high too place little world very still nation hand old life tell write become here show house both between need mean call develop under last right move thing general school never same another begin while number part turn real leave might want point form off child few small since against ask late home interest large person end open public follow during present without again hold govern around possible head consider word program problem however lead system set order eye plan run keep face fact group play stand increase early course change help line").split(" ");
+    const LEVELS = [[110, "Elite", "#ff6e9c"], [90, "Pro", "#b388ff"], [70, "Advanced", "#4fc3f7"], [50, "Good", "#a8dc6f"], [40, "Average", "#fbbc04"], [20, "Below Average", "#f28b82"], [0, "Beginner", "#9aa0a6"]];
+    const trial = $(".trial"), box = $("#tt-box"), wordsEl = $("#tt-words"), input = $("#tt-input");
+    const timeEl = $("#tt-time"), liveEl = $("#tt-live"), result = $("#tt-result");
+    const DURATION = 15;
+    let words, typed, idx, start, timer, done, keys, misses;
+
+    const pick = () => Array.from({ length: 70 }, () => WORDS[Math.floor(Math.random() * WORDS.length)]);
+    const render = () => {
+      wordsEl.innerHTML = words.map((w, i) => {
+        const t = typed[i] || "", cur = i === idx;
+        let html = "";
+        for (let k = 0; k < Math.max(w.length, t.length); k++) {
+          const ch = k < w.length ? w[k] : t[k];
+          let cls = k >= w.length ? "extra" : k < t.length ? (t[k] === w[k] ? "ok" : "bad") : "";
+          if (cur && k === t.length) cls += " caret";
+          html += `<span class="${cls.trim()}">${ch}</span>`;
+        }
+        if (cur && t.length >= w.length) html = html.replace(/<span class="([^"]*)">([^<]*)<\/span>$/, '<span class="$1 caret after">$2</span>');
+        const miss = i < idx && t !== w ? " miss" : "";
+        return `<span class="w${miss}">${html}</span>`;
+      }).join("");
+      const curEl = wordsEl.children[idx];
+      if (curEl) {
+        const lineH = curEl.offsetHeight;
+        const top = curEl.offsetTop;
+        wordsEl.style.transform = `translateY(${-Math.max(0, top - lineH)}px)`;
+      }
+    };
+    const stats = (elapsed) => {
+      let chars = 0;
+      for (let i = 0; i < idx; i++) if (typed[i] === words[i]) chars += words[i].length + 1;
+      const cur = typed[idx] || "";
+      if (cur && words[idx].startsWith(cur)) chars += cur.length;
+      return Math.round(chars / 5 / (elapsed / 60));
+    };
+    const reset = () => {
+      clearInterval(timer);
+      words = pick(); typed = [""]; idx = 0; start = 0; done = false; keys = { ok: 0, all: 0 }; misses = {};
+      timeEl.textContent = DURATION; liveEl.textContent = "0";
+      result.hidden = true; input.value = ""; input.disabled = false; $("#tt-hint").textContent = "Click here to start";
+      trial.classList.remove("is-typing");
+      render();
+    };
+    const finish = () => {
+      done = true; clearInterval(timer); input.disabled = true; trial.classList.remove("is-typing");
+      const wpm = stats(DURATION);
+      const acc = keys.all ? Math.round(keys.ok / keys.all * 100) : 0;
+      const lv = LEVELS.find(([min]) => wpm >= min);
+      $("#tt-wpm").textContent = wpm;
+      $("#tt-acc").textContent = acc + "%";
+      const lvEl = $("#tt-level"); lvEl.textContent = lv[1]; lvEl.style.setProperty("--c", lv[2]);
+      const weak = Object.entries(misses).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k.toUpperCase());
+      $("#tt-weak").textContent = weak.length ? weak.join(" ") : "None";
+      result.hidden = false; $("#tt-hint").textContent = "Press Restart to go again";
+      liveEl.textContent = wpm; timeEl.textContent = 0;
+    };
+    input.addEventListener("input", () => {
+      if (done) return;
+      if (!start) {
+        start = performance.now(); trial.classList.add("is-typing");
+        timer = setInterval(() => {
+          const el = (performance.now() - start) / 1000;
+          timeEl.textContent = Math.max(0, Math.ceil(DURATION - el));
+          liveEl.textContent = el < 2 ? "0" : stats(el);
+          if (el >= DURATION) finish();
+        }, 100);
+      }
+      let v = input.value;
+      const prev = typed[idx] || "";
+      if (v.endsWith(" ")) {
+        v = v.trim();
+        if (v.length) { typed[idx] = v; idx++; typed[idx] = ""; keys.all++; keys.ok++; }
+        input.value = "";
+      } else {
+        if (v.length > prev.length) {
+          const k = v.length - 1, want = words[idx][k];
+          keys.all++;
+          if (v[k] === want) keys.ok++; else if (want) misses[want] = (misses[want] || 0) + 1;
+        }
+        typed[idx] = v;
+      }
+      render();
+    });
+    input.addEventListener("focus", () => trial.classList.add("is-focus"));
+    input.addEventListener("blur", () => trial.classList.remove("is-focus"));
+    $("#tt-restart").addEventListener("click", () => { reset(); input.focus(); });
+    reset();
   }
 }

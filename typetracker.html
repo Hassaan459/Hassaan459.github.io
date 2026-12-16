@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TypeTracker | Hassaan Tariq</title>
-  <meta name="claude:search" content="A project page for a desktop typing speed app. As you scroll, app screenshots stack on top of each other beside short explanations: the typing test, history, stats and a keyboard heatmap of weak keys, followed by the skill levels and how it's built.">
+  <meta name="claude:search" content="A project page for a desktop typing speed app. As you scroll, app screenshots stack on top of each other beside short explanations: the typing test, history, stats and a keyboard heatmap of weak keys, then a small 15-second typing test you can take in the page, followed by the skill levels and how it's built.">
   <meta name="description" content="TypeTracker is a desktop typing coach: timed tests, full history, stats, a keyboard heatmap and practice built from your own mistakes.">
   <meta property="og:image" content="assets/img/tt-keys.webp">
   <meta name="theme-color" content="#000000">
@@ -48,6 +48,31 @@
       </div>
     </section>
 
+    <section class="wrap block" aria-labelledby="try-title">
+      <div class="trial rise">
+        <div class="trial__head">
+          <h2 id="try-title">Try a 15-second test</h2>
+          <p>Click the words and start typing. The clock starts on your first key.</p>
+        </div>
+        <div class="trial__bar">
+          <span class="trial__time"><b id="tt-time">15</b> s left</span>
+          <span class="trial__live"><b id="tt-live">0</b> wpm</span>
+          <button class="btn" type="button" id="tt-restart">Restart</button>
+        </div>
+        <div class="trial__box" id="tt-box">
+          <div class="trial__words" id="tt-words" aria-hidden="true"></div>
+          <input class="trial__input" id="tt-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type the words shown, separated by spaces">
+          <p class="trial__hint" id="tt-hint">Click here to start</p>
+        </div>
+        <div class="trial__result" id="tt-result" aria-live="polite" hidden>
+          <div><b id="tt-wpm">0</b><span>words per minute</span></div>
+          <div><b id="tt-acc">0%</b><span>accuracy</span></div>
+          <div><b id="tt-level" style="--c:#9aa0a6">Beginner</b><span>level</span></div>
+          <div><b id="tt-weak">None</b><span>keys you missed most</span></div>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap block" aria-labelledby="levels-title">
       <div class="split">
         <div class="rise">
@@ -79,7 +104,10 @@
 
   <footer class="foot wrap">
     <span>&copy; 2026 Hassaan Tariq</span>
-    <a href="projects.html">All projects</a>
+    <ul class="social" aria-label="Elsewhere">
+      <li><a href="https://github.com/Hassaan459" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/hassaan-tariq-774775312/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+    </ul>
   </footer>
   <script src="main.js" defer></script>
 </body>
