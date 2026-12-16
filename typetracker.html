@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TypeTracker | Hassaan Tariq</title>
+  <meta name="claude:search" content="A project page for a desktop typing speed app. As you scroll, app screenshots stack on top of each other beside short explanations: the typing test, history, stats and a keyboard heatmap of weak keys, followed by the skill levels and how it's built.">
+  <meta name="description" content="TypeTracker is a desktop typing coach: timed tests, full history, stats, a keyboard heatmap and practice built from your own mistakes.">
+  <meta property="og:image" content="assets/img/tt-keys.webp">
+  <meta name="theme-color" content="#000000">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23ecebe6' text-anchor='middle'%3EHT%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="typetracker">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="top__name" href="index.html">Hassaan Tariq</a>
+    <nav aria-label="Main">
+      <a href="projects.html">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="p-hero wrap" aria-labelledby="tt-title">
+      <h1 id="tt-title" class="rise">Type<span style="color:var(--yellow)">Tracker</span></h1>
+      <div class="p-hero__meta rise">
+        <p>A desktop typing coach that remembers every test, finds the keys that slow you down and builds practice out of your own mistakes.</p>
+        <span class="mute">Windows desktop app. Python and PySide6.</span>
+      </div>
+    </section>
+
+    <section class="deck" id="deck" aria-label="TypeTracker, screen by screen">
+      <div class="deck__frame">
+        <div class="deck__copy">
+          <div class="deck__step is-on"><h2>Type against your best self</h2><p>Timed tests of 15, 30 or 60 seconds from random words, quotes, your weak keys, your trouble words or your own list. A ghost caret replays your best run so you can race it.</p></div>
+          <div class="deck__step"><h2>Every test, kept</h2><p>Speed, raw speed, accuracy and level for every test, stored on your computer in SQLite. Nothing goes online.</p></div>
+          <div class="deck__step"><h2>See yourself improve</h2><p>Your average, best per mode, streaks and a daily goal, with charts for a single day and for all time.</p></div>
+          <div class="deck__step"><h2>Find the keys that slow you down</h2><p>A heatmap of accuracy and speed for every key. One click turns your weakest keys into a practice test.</p></div>
+        </div>
+        <div class="deck__screens" id="deck-screens">
+          <img src="assets/img/tt-test.webp" width="1100" height="800" alt="TypeTracker's typing test: a 30-second test of random words with a live speed counter.">
+          <img src="assets/img/tt-history.webp" width="1100" height="800" alt="Test history: a table of 70 tests with date, mode, speed, raw speed, accuracy and level." loading="lazy">
+          <img src="assets/img/tt-stats.webp" width="1100" height="800" alt="Stats page: 72.7 words per minute on average, the Advanced level and a rising daily-average chart." loading="lazy">
+          <img src="assets/img/tt-keys.webp" width="1100" height="800" alt="Keyboard heatmap with weak keys P, Z, X, Q and B in red and a button to practise them." loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block" aria-labelledby="levels-title">
+      <div class="split">
+        <div class="rise">
+          <h2 id="levels-title" class="big" style="max-width:20ch">Seven levels, from Beginner to Elite.</h2>
+          <ul class="levels" aria-label="Levels and their minimum speed">
+            <li style="--c:#9aa0a6"><b>Beginner</b> 0+</li>
+            <li style="--c:#f28b82"><b>Below Average</b> 20+</li>
+            <li style="--c:#fbbc04"><b>Average</b> 40+</li>
+            <li style="--c:#a8dc6f"><b>Good</b> 50+</li>
+            <li style="--c:#4fc3f7"><b>Advanced</b> 70+</li>
+            <li style="--c:#b388ff"><b>Pro</b> 90+</li>
+            <li style="--c:#ff6e9c"><b>Elite</b> 110+</li>
+          </ul>
+        </div>
+        <dl class="facts">
+          <div><dt>Six themes</dt><dd>Midnight, Paper, Terminal, Sunset, Ocean and Mocha, with your own accent colour and font.</dd></div>
+          <div><dt>Trouble words</dt><dd>Every word you fumble is logged and comes back in practice until you stop fumbling it.</dd></div>
+          <div><dt>A small companion</dt><dd>A pixel cat that walks and hops around the window, says hello and reacts to your results. You can switch it off.</dd></div>
+          <div><dt>One file</dt><dd>About 5,000 lines of Python, packaged as a single Windows program.</dd></div>
+        </dl>
+      </div>
+      <p class="stack-line">Screenshots use sample test data.</p>
+    </section>
+
+    <div class="wrap">
+      <a class="next" href="fixforflex.html" style="--accent: var(--lime)"><span>Next project</span><b>FixForFlex</b></a>
+    </div>
+  </main>
+
+  <footer class="foot wrap">
+    <span>&copy; 2026 Hassaan Tariq</span>
+    <a href="projects.html">All projects</a>
+  </footer>
+  <script src="main.js" defer></script>
+</body>
+</html>

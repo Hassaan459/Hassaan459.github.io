@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FixForFlex | Hassaan Tariq</title>
+  <meta name="claude:search" content="A project page for a browser extension that redesigns a university student portal. Scrolling tilts the old blue portal into view in 3D, shatters it into flying pieces and reveals the dark redesign, followed by a working grade planner, a feature list and screenshots.">
+  <meta name="description" content="FixForFlex rebuilds FLEX, the FAST-NUCES student portal: correct totals, a grade planner, attendance, GPA tools and marks alerts.">
+  <meta property="og:image" content="assets/img/flex-after.webp">
+  <meta name="theme-color" content="#000000">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/flex-before.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/img/fixforflex-icon.png">
+</head>
+<body data-page="fixforflex">
+  <a class="skip" href="#details">Skip to details</a>
+  <header class="top">
+    <a class="top__name" href="index.html">Hassaan Tariq</a>
+    <nav aria-label="Main">
+      <a href="projects.html">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="glow" id="glow" aria-labelledby="fff-title">
+      <div class="glow__frame">
+        <div class="glow__scene" aria-hidden="true">
+          <div class="plane" id="plane">
+            <div class="plane__light"></div>
+            <img class="plane__after" id="plane-after" src="assets/img/flex-after.webp" width="1885" height="906" alt="">
+            <div class="plane__tiles" id="tiles"></div>
+          </div>
+        </div>
+
+        <div class="glow__top" id="glow-top">
+          <h1 id="fff-title">FixForFlex</h1>
+          <p>Every FAST student opens FLEX to check their marks. I rebuilt it.</p>
+        </div>
+
+        <div class="caps" aria-hidden="true">
+          <p class="cap" data-in="0.16" data-out="0.36">This is FLEX as it ships. A table of raw numbers for every assessment.</p>
+          <p class="cap" data-in="0.36" data-out="0.5">No grand total. No idea where you stand. The maths is left to you.</p>
+          <p class="cap cap--big" data-in="0.74" data-out="1.01">FixForFlex.</p>
+        </div>
+
+        <div class="glow__static">
+          <figure><img src="assets/img/flex-before.webp" width="1885" height="906" alt="The FLEX Marks page as it ships: a blue header and a table of raw Lab Work marks." loading="lazy"><figcaption>FLEX as it ships</figcaption></figure>
+          <figure><img src="assets/img/flex-after.webp" width="1885" height="906" alt="The same page with FixForFlex: a dark layout with a grand total of 37.13 out of 49.99 and the class average." loading="lazy"><figcaption>With FixForFlex</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="details" aria-label="About FixForFlex">
+      <div class="p-hero__meta rise" style="margin-top:0">
+        <div>
+          <p class="big">FLEX lists raw numbers and leaves the maths to you. FixForFlex does the maths and puts the answer first.</p>
+          <p class="users"><b data-stat="users">160+</b> students use it. Rated <b data-stat="rating">5.0</b> on the Chrome Web Store from <span data-stat="ratings">5</span> reviews. <span class="mute">Updated daily, last on <span data-stat="updated">16 Dec 2026</span>.</span></p>
+        </div>
+        <div class="p-hero__links">
+          <a class="btn btn--lime" href="https://chromewebstore.google.com/detail/fixforflex/lpoiadgibcikiljlhhaampdcbdnjicga" target="_blank" rel="noopener">Add to Chrome</a>
+          <a class="btn" href="https://addons.mozilla.org/addon/fixforflex/" target="_blank" rel="noopener">Add to Firefox</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="Grade planner and features">
+      <div class="split">
+        <form class="planner" id="planner" aria-labelledby="planner-title" onsubmit="return false">
+          <div class="planner__head">
+            <h3 id="planner-title">Try the grade planner</h3>
+            <p>Change a mark or enter a final exam score. It's the same maths FixForFlex runs inside FLEX.</p>
+          </div>
+          <div class="planner__rows">
+            <label class="prow"><span>Assignment</span><input inputmode="decimal" data-max="10" value="9.13"><span class="of">/ 10</span></label>
+            <label class="prow"><span>Quiz</span><input inputmode="decimal" data-max="10" value="7.63"><span class="of">/ 10</span></label>
+            <label class="prow"><span>Sessional I</span><input inputmode="decimal" data-max="15" value="12.3"><span class="of">/ 15</span></label>
+            <label class="prow"><span>Sessional II</span><input inputmode="decimal" data-max="15" value="13.2"><span class="of">/ 15</span></label>
+            <label class="prow"><span>Final exam</span><input inputmode="decimal" data-max="50" placeholder="Not taken"><span class="of">/ 50</span></label>
+          </div>
+          <div class="planner__out" aria-live="polite">
+            <div class="planner__total"><span class="n" id="p-total">42.26</span><span class="d" id="p-of">/ 50</span></div>
+            <div class="planner__grade"><span class="g" id="p-grade">A-</span><span class="pct" id="p-pct">84.5% so far</span></div>
+          </div>
+          <p class="planner__need" id="p-need"></p>
+        </form>
+
+        <dl class="facts">
+          <div><dt>Marks</dt><dd>Correct course and grand totals, and where you stand against the class average, minimum and maximum.</dd></div>
+          <div><dt>Grade planner</dt><dd>Type marks for exams you haven't taken and watch your total and estimated grade change.</dd></div>
+          <div><dt>Attendance</dt><dd>How many absences you have left in each course.</dd></div>
+          <div><dt>Transcript</dt><dd>What-if SGPA and CGPA, a target CGPA, and what a retake would do.</dd></div>
+          <div><dt>Alerts</dt><dd>An optional notification when your marks change, even while FLEX is closed.</dd></div>
+          <div><dt>Stays signed in</dt><dd>Keeps your FLEX session alive and signs you back in when it ends.</dd></div>
+          <div><dt>Every page</dt><dd>A readable theme in light and dark across FLEX, from fees to the PLO report.</dd></div>
+          <div><dt>Privacy</dt><dd>No server and no analytics. It runs in your browser and only talks to FLEX.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap block" aria-labelledby="shots-title">
+      <div class="rail-head">
+        <h2 id="shots-title">Inside FLEX</h2>
+        <div class="rail__nav">
+          <button class="round" type="button" data-rail="-1" aria-label="Previous screenshot">&larr;</button>
+          <button class="round" type="button" data-rail="1" aria-label="Next screenshot">&rarr;</button>
+        </div>
+      </div>
+      <div class="rail" id="rail" tabindex="0" aria-label="FixForFlex screenshots">
+        <figure><img src="assets/img/3-grade-chart-light.webp" width="1280" height="800" loading="lazy" alt="Marks page in light mode with the grade chart open."><figcaption>Grade chart, light mode</figcaption></figure>
+        <figure><img src="assets/img/4-attendance-light.webp" width="1280" height="800" loading="lazy" alt="Attendance page showing 79% attendance and that no absences are left."><figcaption>Attendance, with absences left</figcaption></figure>
+        <figure><img src="assets/img/5-popup.webp" width="1280" height="800" loading="lazy" alt="The toolbar popup with switches for notifications, staying signed in and dark mode."><figcaption>The toolbar popup</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <a class="next" href="allclear.html" style="--accent: var(--stop)"><span>Next project</span><b>AllClear</b></a>
+    </div>
+  </main>
+
+  <footer class="foot wrap">
+    <span>&copy; 2026 Hassaan Tariq</span>
+    <span>FixForFlex is unofficial and not affiliated with FAST&#8209;NUCES. Names and photos in screenshots are replaced.</span>
+  </footer>
+  <script src="main.js" defer></script>
+</body>
+</html>

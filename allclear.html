@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AllClear | Hassaan Tariq</title>
+  <meta name="claude:search" content="A project page for a reversing-camera safety system. A small video card of detection footage grows to fill the screen as you scroll, then the page shows four colour-coded alert levels, a draggable top-down car diagram, the engineering story and a large ten out of ten result.">
+  <meta name="description" content="AllClear watches the blind zone behind a car with YOLOv8 and ByteTrack and only raises the alarm for what's in the car's path.">
+  <meta property="og:image" content="assets/img/allclear-demo-poster.jpg">
+  <meta name="theme-color" content="#000000">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23ecebe6' text-anchor='middle'%3EHT%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="allclear">
+  <a class="skip" href="#details">Skip to details</a>
+  <header class="top">
+    <a class="top__name" href="index.html">Hassaan Tariq</a>
+    <nav aria-label="Main">
+      <a href="projects.html">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="film" id="film" aria-labelledby="ac-title">
+      <div class="film__frame">
+        <div class="film__clip">
+          <video id="ac-loop" src="assets/video/allclear-loop.mp4" poster="assets/img/allclear-loop-poster.jpg" muted loop playsinline autoplay preload="auto" aria-label="AllClear's processed reversing-camera footage. A pedestrian walks into the car's path and the banner changes from Clear to Warning to Stop."></video>
+          <div class="film__scrim"></div>
+        </div>
+        <div class="film__intro" aria-hidden="true"><p>What a backup camera sees.</p></div>
+        <div class="film__text" id="film-text">
+          <h1 id="ac-title">AllClear</h1>
+          <p>A backup camera shows you what's behind the car. AllClear warns you when it's in your path.</p>
+          <div class="film__actions">
+            <button class="btn btn--solid" type="button" id="open-demo">Watch the full demo <span class="btn__meta">38 s</span></button>
+            <button class="btn" type="button" id="ac-pause" aria-pressed="false">Pause</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="details" aria-label="Why AllClear">
+      <div class="split rise">
+        <p class="big">In the US, roughly 50 children are backed over by vehicles every week. The most common age is 12 to 23 months.</p>
+        <p class="mute">AllClear watches the zone behind the car and finds people, pets and bicycles with YOLOv8. ByteTrack follows each one from frame to frame, so it knows how far away it is and how fast it's closing. The warning gets more urgent as the gap shrinks.</p>
+      </div>
+      <ol class="tiers" aria-label="Alert levels, from far to near">
+        <li class="t-clear"><b>Clear</b><span>More than 25 ft</span><small>No sound</small></li>
+        <li class="t-caution"><b>Caution</b><span>12 to 25 ft</span><small>Slow beeping</small></li>
+        <li class="t-warning"><b>Warning</b><span>6 to 12 ft</span><small>Fast beeping</small></li>
+        <li class="t-stop"><b>Stop</b><span>Under 6 ft</span><small>Continuous alarm</small></li>
+      </ol>
+    </section>
+
+    <section class="wrap block" aria-labelledby="zone-title" style="padding-top:0">
+      <div class="zone">
+        <div class="zone__copy">
+          <h2 id="zone-title">Distance only counts in the car's path</h2>
+          <p>A parked car on the curb can be two feet away and still be harmless. A child standing still behind the bumper is not. AllClear projects the car's path and only raises the alarm for what's inside it.</p>
+          <p>Drag the person around the car, or select them and use the arrow keys.</p>
+          <div class="zone__read" aria-live="polite">
+            <span class="zone__state" id="zone-state">Warning</span>
+            <span id="zone-detail">8 ft from the car, in its path</span>
+          </div>
+          <label class="zone__sound"><input type="checkbox" id="zone-sound"> Play the alert sound</label>
+        </div>
+        <div class="zone__view">
+          <svg id="zone-svg" viewBox="0 0 400 420" role="group" aria-label="Top-down view behind a reversing car">
+            <defs>
+              <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-width="1" opacity=".18"/></pattern>
+            </defs>
+            <g class="rings" id="zone-rings"></g>
+            <rect id="zone-path" x="160" y="20" width="80" height="320" fill="url(#hatch)" class="path"/>
+            <line x1="160" y1="20" x2="160" y2="340" class="path-edge"/>
+            <line x1="240" y1="20" x2="240" y2="340" class="path-edge"/>
+            <g class="car">
+              <rect x="158" y="340" width="84" height="70" rx="10"/>
+              <rect x="170" y="348" width="60" height="16" rx="3" class="glass"/>
+              <circle cx="200" cy="341" r="3" class="cam"/>
+            </g>
+            <g id="zone-person" class="person" tabindex="0" role="slider" aria-label="Person behind the car" aria-valuetext="">
+              <circle r="22" class="halo"/>
+              <circle r="9" class="body"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block" aria-label="Engineering notes" style="border-top:1px solid var(--line)">
+      <div class="notes">
+        <div class="rise">
+          <h2>The hard part was false alarms</h2>
+          <p>Detection was the easy bit. Early versions flagged every car turning through a nearby intersection, because for a moment it looked like it was getting closer. On distance and speed alone, a car turning past you and a car heading for you look the same.</p>
+          <p>What separates them is the line they take. A car that's really bearing down on you stays lined up with your path as it approaches; one that's turning slides sideways across the view. AllClear only treats an approaching car as a threat when both are true.</p>
+        </div>
+        <div class="rise">
+          <h2>Keeping track through a blink</h2>
+          <p>When someone is hidden behind a passing car for a moment, the detector loses them for a few frames. With ByteTrack's defaults that gap is enough for them to come back as a brand new object. I doubled how long a lost track is kept alive, so they keep their identity.</p>
+          <pre class="code" aria-label="Tracker configuration change"><code><span class="c"># allclear_bytetrack.yaml</span>
+tracker_type: bytetrack
+track_buffer: <del>30</del> <ins>60</ins>  <span class="c"># about 2 s at 30 fps</span></code></pre>
+        </div>
+      </div>
+      <div class="score block" style="padding-bottom:0">
+        <p class="score__n" id="score"><span id="score-n">10</span><small> / 10</small></p>
+        <p class="score__l">test clips gave the correct result.</p>
+      </div>
+      <p class="stack-line">Python, YOLOv8 and ByteTrack. Built with AI-assisted development.</p>
+    </section>
+
+    <div class="wrap">
+      <a class="next" href="typetracker.html" style="--accent: var(--yellow)"><span>Next project</span><b>TypeTracker</b></a>
+    </div>
+  </main>
+
+  <footer class="foot wrap">
+    <span>&copy; 2026 Hassaan Tariq</span>
+    <a href="projects.html">All projects</a>
+  </footer>
+
+  <dialog class="demo" id="demo" aria-labelledby="demo-title">
+    <div class="demo__bar">
+      <h2 id="demo-title">AllClear demo: three clips, raw footage then AllClear's output</h2>
+      <button type="button" class="demo__close" id="close-demo">Close</button>
+    </div>
+    <video id="demo-video" src="assets/video/allclear-demo.mp4" poster="assets/img/allclear-demo-poster.jpg" controls playsinline preload="none"></video>
+  </dialog>
+  <script src="main.js" defer></script>
+</body>
+</html>

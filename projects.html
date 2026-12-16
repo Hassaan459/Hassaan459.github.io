@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Hassaan Tariq</title>
+  <meta name="claude:search" content="A projects page with a slowly rotating 3D ring of project cards on a black stage. Visitors drag to spin it, hover to pause it, use arrow buttons or keys to step through, and click a card to open that project's page.">
+  <meta name="description" content="Projects by Hassaan Tariq: FixForFlex, AllClear and TypeTracker.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23ecebe6' text-anchor='middle'%3EHT%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="projects">
+  <a class="skip" href="#ring">Skip to projects</a>
+  <header class="top">
+    <a class="top__name" href="index.html">Hassaan Tariq</a>
+    <nav aria-label="Main">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="ringpage">
+    <div class="ringpage__head">
+      <h1>Projects</h1>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="floor" aria-hidden="true"></div>
+      <div class="ring" id="ring" role="list" aria-label="Projects">
+        <a class="card" role="listitem" href="fixforflex.html" style="--accent: var(--lime)" data-title="FixForFlex" data-what="A browser extension that rebuilds FLEX, the FAST-NUCES student portal. Used by 160+ students on Chrome and Firefox.">
+          <span class="card__face"><img src="assets/img/flex-after.webp" width="1885" height="906" alt="" draggable="false">
+          <span class="card__label"><b>FixForFlex</b><span>Browser extension</span></span></span>
+          <span class="card__back" aria-hidden="true"><b>FixForFlex</b></span>
+        </a>
+        <a class="card" role="listitem" href="allclear.html" style="--accent: var(--stop)" data-title="AllClear" data-what="Turns a reversing camera into a warning system that only alarms for what's in the car's path. YOLOv8 and ByteTrack.">
+          <span class="card__face"><img src="assets/img/allclear-loop-poster.jpg" width="1280" height="720" alt="" draggable="false">
+          <span class="card__label"><b>AllClear</b><span>Computer vision</span></span></span>
+          <span class="card__back" aria-hidden="true"><b>AllClear</b></span>
+        </a>
+        <a class="card" role="listitem" href="typetracker.html" style="--accent: var(--yellow)" data-title="TypeTracker" data-what="A desktop typing coach that tracks every test, maps your weak keys and builds practice out of your own mistakes.">
+          <span class="card__face"><img src="assets/img/tt-stats.webp" width="1100" height="800" alt="" draggable="false">
+          <span class="card__label"><b>TypeTracker</b><span>Desktop app</span></span></span>
+          <span class="card__back" aria-hidden="true"><b>TypeTracker</b></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="ringpage__now">
+      <h2 id="now-title">FixForFlex</h2>
+      <p id="now-what">A browser extension that rebuilds FLEX, the FAST-NUCES student portal.</p>
+      <div class="ringpage__ctrl">
+        <button class="round" type="button" id="ring-prev" aria-label="Previous project">&larr;</button>
+        <a class="btn btn--solid" id="now-open" href="fixforflex.html">Open FixForFlex</a>
+        <button class="round" type="button" id="ring-next" aria-label="Next project">&rarr;</button>
+      </div>
+      <p class="ringpage__hint">Drag to spin. Hover to pause. Arrow keys work too.</p>
+    </div>
+  </main>
+  <script src="main.js" defer></script>
+</body>
+</html>
