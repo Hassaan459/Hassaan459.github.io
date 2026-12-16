@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeCity | Hassaan Tariq</title>
+  <meta name="claude:search" content="A project page for a 3D web app that turns any GitHub repository into a city at night. A large screenshot of a glowing city, a table of how folders and files become districts and buildings, a live embedded city you can load and explore, two more screenshots and how it was built.">
+  <meta name="description" content="CodeCity turns any GitHub repository into a 3D city at night: folders become districts, files become buildings.">
+  <meta property="og:image" content="assets/img/cc-three.webp">
+  <meta name="theme-color" content="#000000">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23ecebe6' text-anchor='middle'%3EHT%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="codecity">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="top__name" href="index.html">Hassaan Tariq</a>
+    <nav aria-label="Main">
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="p-hero wrap" aria-labelledby="cc-title">
+      <h1 id="cc-title" class="rise">Code<span style="color:var(--city)">City</span></h1>
+      <div class="p-hero__meta rise">
+        <p>Type any GitHub repository and walk through it as a 3D city at night. Folders become districts, files become buildings, and the bigger the file, the taller it stands.</p>
+        <div class="p-hero__links">
+          <a class="btn btn--city" href="codecity-app/index.html" target="_blank" rel="noopener">Open CodeCity</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="three.js as a city">
+      <figure class="shot rise">
+        <img src="assets/img/cc-three.webp" width="1440" height="900" alt="The three.js repository as a city: 6,122 files in 13 districts such as examples, docs and src, coloured by file type." loading="lazy">
+        <figcaption>The three.js repository: 6,122 files in 13 districts.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap block" aria-labelledby="map-title">
+      <div class="split">
+        <h2 id="map-title" class="big rise" style="max-width:16ch">How a repository becomes a city</h2>
+        <dl class="facts">
+          <div><dt>Districts</dt><dd>Every top-level folder gets its own district, with streets between them. Root files get one too.</dd></div>
+          <div><dt>Neighbourhoods</dt><dd>Subfolders become blocks inside their district, split by narrow inner streets.</dd></div>
+          <div><dt>Buildings</dt><dd>Every file is a building. Its height comes from its size, so the biggest files are the towers.</dd></div>
+          <div><dt>Colour</dt><dd>Buildings are coloured by file type, with a legend you can use to filter the city.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap block" aria-labelledby="live-title" style="padding-top:0">
+      <div class="live rise">
+        <div class="trial__head">
+          <h2 id="live-title">Walk through a city</h2>
+          <p>Drag to orbit, scroll to zoom and click a building to see its file. Type another repository at the top to build a new city.</p>
+        </div>
+        <div class="live__frame" id="cc-live">
+          <img src="assets/img/cc-flask.webp" width="1440" height="900" alt="" loading="lazy">
+          <button class="btn btn--city live__go" type="button" id="cc-load">Load the live city <span class="btn__meta">pallets/flask</span></button>
+        </div>
+        <p class="live__note">Reads public repositories through the GitHub API. Nothing is stored. <a href="codecity-app/index.html?repo=pallets/flask" target="_blank" rel="noopener">Open full screen</a></p>
+      </div>
+    </section>
+
+    <section class="wrap block" aria-label="More screens" style="padding-top:0">
+      <div class="pair">
+        <figure class="shot rise"><img src="assets/img/cc-file.webp" width="1440" height="900" alt="Searching flask for app.py: the camera flies to a lit tower outlined in amber, and a card shows the file's path and size." loading="lazy"><figcaption>Find a file and the camera flies to its building.</figcaption></figure>
+        <figure class="shot rise"><img src="assets/img/cc-landing.webp" width="1440" height="900" alt="CodeCity's start screen: the wordmark lit like a city sign over a demo skyline, with a box for a repository." loading="lazy"><figcaption>The start screen, over a demo skyline.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap block" aria-labelledby="built-title" style="padding-top:0">
+      <div class="split">
+        <h2 id="built-title" class="big rise" style="max-width:18ch">Built with Three.js, no framework.</h2>
+        <dl class="facts">
+          <div><dt>Same repo, same city</dt><dd>Every random choice is seeded by the repository's name, so a city never changes between visits.</dd></div>
+          <div><dt>A downtown</dt><dd>The heaviest districts gather around a downtown, and the skyline rises towards it.</dd></div>
+          <div><dt>Night lighting</dt><dd>Lit windows, street lamps, moving cars and a soft glow, all drawn in the browser.</dd></div>
+          <div><dt>Shareable</dt><dd>Every city has its own link, and you can save any view as an image.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <a class="next" href="fixforflex.html" style="--accent: var(--lime)"><span>Next project</span><b>FixForFlex</b></a>
+    </div>
+  </main>
+
+  <footer class="foot wrap">
+    <span>&copy; 2026 Hassaan Tariq</span>
+    <ul class="social" aria-label="Elsewhere">
+      <li><a href="https://github.com/Hassaan459" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/hassaan-tariq-774775312/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+    </ul>
+  </footer>
+  <script src="main.js" defer></script>
+</body>
+</html>

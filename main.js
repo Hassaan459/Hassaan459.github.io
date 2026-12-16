@@ -151,6 +151,19 @@
       if (e.key === "ArrowLeft") { hover = true; goTo((front - 1 + N) % N); }
       if (e.key === "ArrowRight") { hover = true; goTo((front + 1) % N); }
     });
+    // Mouse wheel over the ring turns it one card per notch instead of scrolling the page
+    let wheelAcc = 0, wheelAt = 0;
+    stage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      hover = true;
+      wheelAcc += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      const now = performance.now();
+      if (Math.abs(wheelAcc) < 40 || now - wheelAt < 260) return;
+      const dir = Math.sign(wheelAcc);
+      wheelAcc = 0; wheelAt = now;
+      const from = target !== null ? Math.round(-target / step) : front;
+      goTo(((from + dir) % N + N) % N);
+    }, { passive: false });
     addEventListener("resize", layout);
     layout(); render();
     requestAnimationFrame(tick);
@@ -469,5 +482,17 @@
     input.addEventListener("blur", () => trial.classList.remove("is-focus"));
     $("#tt-restart").addEventListener("click", () => { reset(); input.focus(); });
     reset();
+  }
+
+  /* ---------- CodeCity: load the live city on request ---------- */
+  if ($("#cc-load")) {
+    $("#cc-load").addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = "codecity-app/index.html?repo=pallets/flask";
+      f.title = "CodeCity, showing pallets/flask as a 3D city";
+      f.allow = "fullscreen";
+      $("#cc-live").replaceChildren(f);
+      f.focus();
+    });
   }
 }
