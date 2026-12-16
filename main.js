@@ -1,5 +1,10 @@
 {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const touchUI = matchMedia("(hover: none)").matches;
+  if (touchUI) {
+    const rh = document.querySelector(".ringpage__hint"); if (rh) rh.textContent = "Swipe to spin. Tap a card to open it.";
+    const th = document.querySelector("#tt-hint"); if (th) th.textContent = "Tap here to start";
+  }
   const page = document.body.dataset.page;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -40,6 +45,13 @@
     const card = rail.querySelector("figure");
     rail.scrollBy({ left: (+b.dataset.rail) * (card.offsetWidth + 20), behavior: reduce ? "auto" : "smooth" });
   }));
+  // Only show the arrows when the screenshots don't all fit, and never on touch screens (swipe instead)
+  const railEl = $("#rail"), railNav = $(".rail__nav");
+  if (railEl && railNav) {
+    const touch = matchMedia("(hover: none)").matches;
+    const fit = () => { railNav.hidden = touch || railEl.scrollWidth <= railEl.clientWidth + 2; };
+    fit(); addEventListener("resize", fit); addEventListener("load", fit);
+  }
 
   /* ---------- Home ---------- */
   if (page === "home") {
@@ -434,7 +446,7 @@
       clearInterval(timer);
       words = pick(); typed = [""]; idx = 0; start = 0; done = false; keys = { ok: 0, all: 0 }; misses = {};
       timeEl.textContent = DURATION; liveEl.textContent = "0";
-      result.hidden = true; input.value = ""; input.disabled = false; $("#tt-hint").textContent = "Click here to start";
+      result.hidden = true; input.value = ""; input.disabled = false; $("#tt-hint").textContent = touchUI ? "Tap here to start" : "Click here to start";
       trial.classList.remove("is-typing");
       render();
     };

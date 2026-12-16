@@ -371,7 +371,11 @@ body.is-exploring .hero {
 /* The wordmark is set as a building facade: the letters are filled with a
    grid of lit and dark windows, so the title is itself part of the skyline. */
 .hero__title {
-  margin: 0 0 18px -0.04em;
+  /* The tight line-height leaves descenders (the y) outside the box, and a
+     text-clipped background only paints inside it: pad the box to cover them
+     and pull the margins in by the same amount so the layout doesn't move. */
+  margin: -0.08em 0 calc(18px - 0.2em) -0.04em;
+  padding: 0.08em 0.04em 0.2em 0;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(76px, 13.5vw, 196px);

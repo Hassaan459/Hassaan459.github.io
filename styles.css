@@ -228,11 +228,13 @@ p { margin: 0 0 1em; }
 .rail-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; }
 .rail-head h2 { font-size: clamp(30px, 3.6vw, 52px); letter-spacing: -.04em; }
 .rail__nav { display: flex; gap: 10px; }
-.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 84%); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 16px; scrollbar-width: thin; scrollbar-color: #333 transparent; }
+.rail__nav[hidden] { display: none; }
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 16px; scrollbar-width: thin; scrollbar-color: #333 transparent; }
 .rail figure { margin: 0; scroll-snap-align: start; }
 .rail img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .rail figcaption { color: var(--mute); font-size: 14.5px; margin-top: 12px; }
-@media (min-width: 900px) { .rail { grid-auto-columns: minmax(0, 48%); } }
+@media (min-width: 900px) { .rail { grid-auto-columns: 48%; } }
+@media (min-width: 1100px) { .rail { grid-auto-columns: calc((100% - 40px) / 3); } }
 
 /* ---------- FixForFlex: the repaint ---------- */
 .glow { position: relative; height: 420vh; }
@@ -476,6 +478,7 @@ p { margin: 0 0 1em; }
 .live__frame { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #04070f; box-shadow: 0 0 0 1px var(--line); }
 .live__frame img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.55); }
 .live__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.live__go { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.live__go { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; }
+@media (max-width: 480px) { .live__go .btn__meta { display: none; } }
 .live__note { color: var(--mute); margin: 14px 0 0; font-size: 15px; }
 @media (max-width: 760px) { .pair { grid-template-columns: minmax(0, 1fr); } .live__frame { aspect-ratio: 3 / 4; } }
