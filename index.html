@@ -25,9 +25,9 @@
   </header>
 
   <main id="main">
-    <section class="hero wrap" aria-labelledby="name">
+    <section class="hero" aria-labelledby="name">
       <img class="hero__photo" src="assets/img/hassaan.webp" width="800" height="1000" alt="Hassaan Tariq in a grey double-breasted suit.">
-      <div class="hero__text">
+      <div class="hero__text wrap">
         <h1 id="name"><span class="line"><span>Hassaan</span></span><span class="line"><span>Tariq</span></span></h1>
         <div class="hero__sub">
           <p>Computer science student at FAST&#8209;NUCES. I fix the software people put up&nbsp;with.</p>
@@ -36,40 +36,61 @@
       </div>
     </section>
 
-    <section class="work wrap" aria-labelledby="work-title">
-      <h2 class="sec-title" id="work-title">Selected work</h2>
-      <ul class="work__list" id="work-list">
-        <li><a class="work__row" href="fixforflex.html" data-peek="0">
-          <h3>FixForFlex</h3>
-          <p>A browser extension that rebuilds my university's student portal. Used by <span data-stat="users">160+</span> students.</p>
-          <span class="kind">Browser extension</span>
-          <img class="work__thumb" src="assets/img/flex-after.webp" width="1885" height="906" alt="" loading="lazy">
-        </a></li>
-        <li><a class="work__row" href="allclear.html" data-peek="1">
-          <h3>AllClear</h3>
-          <p>Turns a reversing camera into a warning system that knows what's actually in the car's path.</p>
-          <span class="kind">Computer vision</span>
-          <img class="work__thumb" src="assets/img/allclear-loop-poster.jpg" width="1280" height="720" alt="" loading="lazy">
-        </a></li>
-        <li><a class="work__row" href="typetracker.html" data-peek="2">
-          <h3>TypeTracker</h3>
-          <p>A desktop typing coach that finds your weak keys and keeps score of every test.</p>
-          <span class="kind">Desktop app</span>
-          <img class="work__thumb" src="assets/img/tt-keys.webp" width="1100" height="800" alt="" loading="lazy">
-        </a></li>
-      </ul>
-      <p class="work__all"><a class="btn" href="projects.html">Browse them in 3D</a></p>
-      <div class="peek" id="peek" aria-hidden="true">
-        <img src="assets/img/flex-after.webp" alt="">
-        <img src="assets/img/allclear-loop-poster.jpg" alt="">
-        <img src="assets/img/tt-keys.webp" alt="">
+    <section class="say" id="say" aria-label="What I do">
+      <div class="say__frame">
+        <p class="say__text wrap"><span>I</span> <span>notice</span> <span>the</span> <span>small,</span> <span>daily</span> <span>annoyances</span> <span>in</span> <span>software</span> <span>and</span> <span>build</span> <span>the</span> <span>fix</span> <span>myself.</span></p>
+      </div>
+    </section>
+
+    <section class="show" id="show" aria-labelledby="show-title">
+      <h2 class="visually-hidden" id="show-title">Selected work</h2>
+      <div class="show__frame">
+        <div class="show__track" id="show-track">
+          <article class="panel" style="--accent: var(--lime)">
+            <div class="panel__copy">
+              <h3>FixForFlex</h3>
+              <p class="panel__proof"><b data-stat="users">160+</b> students use it</p>
+              <p>A browser extension that rebuilds my university's student portal: real grades, attendance warnings and a planner for the final exam.</p>
+              <a class="btn btn--lime" href="fixforflex.html">Open FixForFlex</a>
+            </div>
+            <div class="panel__media">
+              <img src="assets/img/flex-after.webp" width="1885" height="906" alt="FixForFlex's redesigned marks page with grade predictions." loading="lazy">
+            </div>
+          </article>
+          <article class="panel" style="--accent: var(--clear)">
+            <div class="panel__copy">
+              <h3>AllClear</h3>
+              <p class="panel__proof"><b>10 / 10</b> test clips called right</p>
+              <p>Turns a reversing camera into a warning system that only raises the alarm for what's in the car's path.</p>
+              <a class="btn btn--solid" href="allclear.html">Open AllClear</a>
+            </div>
+            <div class="panel__media">
+              <video src="assets/video/allclear-loop.mp4" poster="assets/img/allclear-loop-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            </div>
+          </article>
+          <article class="panel" style="--accent: var(--yellow)">
+            <div class="panel__copy">
+              <h3>TypeTracker</h3>
+              <p class="panel__proof"><b>7</b> levels to climb</p>
+              <p>A desktop typing coach that finds your weak keys and keeps score of every test you take.</p>
+              <a class="btn btn--yellow" href="typetracker.html">Open TypeTracker</a>
+            </div>
+            <div class="panel__media">
+              <img src="assets/img/tt-keys.webp" width="1100" height="800" alt="TypeTracker's keyboard heatmap of weak keys." loading="lazy">
+            </div>
+          </article>
+        </div>
+        <div class="show__foot wrap">
+          <div class="show__bar" aria-hidden="true"><i></i></div>
+          <a class="btn" href="projects.html">Browse all in 3D</a>
+        </div>
       </div>
     </section>
 
     <section class="about wrap rise" aria-labelledby="about-title">
       <div>
         <h2 class="sec-title" id="about-title">About</h2>
-        <p class="about__lead">I notice the small, daily annoyances in software and build the fix myself. <span>A portal that makes students do their own maths. A backup camera that shows a child but doesn't warn you. A typing test that forgets your mistakes.</span></p>
+        <p class="about__lead">A portal that makes students do their own maths. A backup camera that shows a child but doesn't warn you. A typing test that forgets your mistakes. <span>Each one bugged me enough to rebuild it.</span></p>
       </div>
       <dl class="skills">
         <div><dt>Studying</dt><dd>BS Computer Science, FAST&#8209;NUCES</dd></div>

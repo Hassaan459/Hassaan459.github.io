@@ -26,16 +26,24 @@
     <section class="film" id="film" aria-labelledby="ac-title">
       <div class="film__frame">
         <div class="film__clip">
-          <video id="ac-loop" src="assets/video/allclear-loop.mp4" poster="assets/img/allclear-loop-poster.jpg" muted loop playsinline autoplay preload="auto" aria-label="AllClear's processed reversing-camera footage. A pedestrian walks into the car's path and the banner changes from Clear to Warning to Stop."></video>
+          <video id="ac-loop" src="assets/video/allclear-loop.mp4" poster="assets/img/allclear-loop-poster.jpg" muted loop playsinline preload="auto" aria-label="AllClear's processed reversing-camera footage. A pedestrian walks into the car's path and the banner changes from Clear to Warning to Stop."></video>
           <div class="film__scrim"></div>
         </div>
-        <div class="film__intro" aria-hidden="true"><p>What a backup camera sees.</p></div>
+        <div class="film__title" id="film-title">
+          <h1 id="ac-title"><span class="line"><span>All</span></span><span class="line"><span>Clear</span></span></h1>
+          <p>A reversing camera that warns you when something is in your path.</p>
+          <span class="film__cue" aria-hidden="true"><i></i>Scroll to start the footage</span>
+        </div>
         <div class="film__text" id="film-text">
-          <h1 id="ac-title">AllClear</h1>
-          <p>A backup camera shows you what's behind the car. AllClear warns you when it's in your path.</p>
+          <p class="film__lead">A backup camera shows you what's behind the car. AllClear tells you when it's in the way.</p>
+          <dl class="film__facts">
+            <div><dt>Sees</dt><dd>People, pets and bikes, with YOLOv8</dd></div>
+            <div><dt>Follows</dt><dd>Each one frame to frame, with ByteTrack</dd></div>
+            <div><dt>Warns</dt><dd>In four levels, only for what's in the car's path</dd></div>
+          </dl>
           <div class="film__actions">
-            <button class="btn btn--solid" type="button" id="open-demo">Watch the full demo <span class="btn__meta">38 s</span></button>
-            <button class="btn" type="button" id="ac-pause" aria-pressed="false">Pause</button>
+            <button class="btn btn--solid" type="button" id="open-demo">Watch video <span class="btn__meta">38 s</span></button>
+            <button class="btn" type="button" id="ac-pause" aria-pressed="false">Pause footage</button>
           </div>
         </div>
       </div>

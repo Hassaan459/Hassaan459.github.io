@@ -44,24 +44,34 @@
   /* ---------- Home ---------- */
   if (page === "home") {
     requestAnimationFrame(() => setTimeout(() => $(".hero").classList.add("is-in"), 60));
-    const peek = $("#peek");
-    const imgs = $$("img", peek);
-    let tx = 0, ty = 0, x = 0, y = 0, on = false, running = false;
-    const loop = () => {
-      x = lerp(x, tx, .16); y = lerp(y, ty, .16);
-      peek.style.transform = `translate(${x - 200}px, ${y - 125}px) rotate(${clamp((tx - x) * .04, -6, 6)}deg)`;
-      if (on || Math.abs(tx - x) > .5) requestAnimationFrame(loop); else running = false;
+    const hero = $(".hero");
+    // The name splits apart as the hero scrolls away
+    setTimeout(() => hero.classList.add("is-out"), 1500);
+    const say = $("#say"), words = $$("#say span");
+    const show = $("#show"), track = $("#show-track");
+    const panels = $$(".panel", track), vids = $$("video", track);
+    const wide = matchMedia("(min-width: 861px)");
+    const homeFrame = () => {
+      hero.style.setProperty("--hx", clamp(scrollY / innerHeight));
+      const lit = Math.round(range(progress(say), .05, .8) * words.length);
+      words.forEach((w, i) => w.classList.toggle("is-lit", i < lit));
+      if (wide.matches) {
+        const p = progress(show);
+        track.style.transform = `translateX(${-p * (track.scrollWidth - innerWidth)}px)`;
+        show.style.setProperty("--sp", p);
+        panels.forEach((el, i) => {
+          const d = clamp(p * (panels.length - 1) - i, -1, 1);
+          const m = $(".panel__media", el);
+          m.style.setProperty("--ry", (-9 - d * 12) + "deg");
+          m.style.setProperty("--ms", 1 - Math.abs(d) * .12);
+        });
+      }
+      requestAnimationFrame(homeFrame);
     };
-    $$(".work__row").forEach((row) => {
-      row.addEventListener("mouseenter", (e) => {
-        imgs.forEach((im, i) => im.classList.toggle("is-on", i === +row.dataset.peek));
-        if (!on) { x = tx = e.clientX; y = ty = e.clientY; }
-        on = true; peek.classList.add("is-on");
-        if (!running) { running = true; requestAnimationFrame(loop); }
-      });
-      row.addEventListener("mouseleave", () => { on = false; peek.classList.remove("is-on"); });
-    });
-    addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    if (!reduce) requestAnimationFrame(homeFrame);
+    // Play the AllClear clip only while it's on screen
+    const vo = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting && !reduce) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .3 });
+    vids.forEach((v) => vo.observe(v));
   }
 
   /* ---------- Projects ring ---------- */
@@ -176,53 +186,24 @@
 
   /* ---------- FixForFlex: the glow-up ---------- */
   if (page === "fixforflex") {
-    const glow = $("#glow"), plane = $("#plane"), tilesEl = $("#tiles"), after = $("#plane-after"), heroTop = $("#glow-top");
-    const caps = $$(".cap");
-    const C = 12, Rw = 6;
-    const tiles = [];
-    for (let j = 0; j < Rw; j++) for (let i = 0; i < C; i++) {
-      const t = document.createElement("div");
-      t.className = "tile";
-      t.style.left = (i / C * 100) + "%"; t.style.top = (j / Rw * 100) + "%";
-      t.style.width = (100 / C + .05) + "%"; t.style.height = (100 / Rw + .05) + "%";
-      t.style.backgroundSize = `${C * 100}% ${Rw * 100}%`;
-      t.style.backgroundPosition = `${i / (C - 1) * 100}% ${j / (Rw - 1) * 100}%`;
-      const cx = (i + .5) / C - .52, cy = (j + .5) / Rw - .55;
-      const d = Math.hypot(cx, cy);
-      const ang = Math.atan2(cy, cx) + (Math.random() - .5) * .9;
-      const force = 500 + Math.random() * 900;
-      tiles.push({ el: t, dx: Math.cos(ang) * force, dy: Math.sin(ang) * force + 200 * Math.random(), dz: 300 + Math.random() * 1100,
-        rx: (Math.random() - .5) * 540, ry: (Math.random() - .5) * 540, rz: (Math.random() - .5) * 240, delay: d * .55 + Math.random() * .08 });
-      tilesEl.appendChild(t);
-    }
-    let mx = 0, my = 0, sx = 0, sy = 0;
-    addEventListener("mousemove", (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
-
+    const glow = $("#glow"), steps = $$(".step"), count = $("#fff-count");
+    requestAnimationFrame(() => setTimeout(() => glow.classList.add("is-in"), 60));
     const frame = () => {
-      const p = reduce ? 1 : progress(glow);
-      sx = lerp(sx, mx, .06); sy = lerp(sy, my, .06);
-      // 1. tilted slab rises to face the viewer
-      const a = ease(range(p, 0, .18));
-      const rx = lerp(58, 0, a) - sy * 6, rz = lerp(-10, 0, a), ry = sx * 8;
-      const ty = lerp(30, 0, a), sc = lerp(.72, 1, a) + range(p, .18, .5) * .04;
-      plane.style.transform = `translateY(${ty}vh) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
-      heroTop.style.opacity = 1 - range(p, .02, .12);
-      heroTop.style.transform = `translateY(${-range(p, 0, .14) * 60}px)`;
-      // 2. shatter
-      const s = range(p, .5, .82);
-      for (const t of tiles) {
-        const k = ease(clamp((s - t.delay * .5) / .5));
-        const crack = s > 0 ? .985 : 1;
-        t.el.style.transform = k === 0 ? (s > 0 ? `scale(${crack})` : "") :
-          `translate3d(${t.dx * k}px, ${t.dy * k}px, ${t.dz * k}px) rotateX(${t.rx * k}deg) rotateY(${t.ry * k}deg) rotateZ(${t.rz * k}deg) scale(${crack})`;
-        t.el.style.opacity = 1 - clamp(k * 1.4 - .4);
-      }
-      after.style.opacity = range(s, .1, .6);
-      // light shifts from FLEX blue to FixForFlex lime
-      const lk = range(s, .2, .9);
-      plane.style.setProperty("--glow-c", `rgba(${Math.round(lerp(63, 166, lk))}, ${Math.round(lerp(81, 206, lk))}, ${Math.round(lerp(181, 57, lk))}, ${lerp(.5, .42, lk)})`);
-      plane.style.setProperty("--glow-o", (lerp(.55, 1, lk)).toFixed(3));
-      caps.forEach((c) => c.classList.toggle("is-on", p >= +c.dataset.in && p < +c.dataset.out));
+      const p = progress(glow);
+      const st = glow.style;
+      // 1. Title alone, then it recedes and the page comes up
+      const t = ease(range(p, .01, .12));
+      st.setProperty("--tio", 1 - t);
+      st.setProperty("--tis", lerp(1, 1.3, t));
+      st.setProperty("--sto", ease(range(p, .08, .2)));
+      // 2. A lime line sweeps across and repaints FLEX into FixForFlex
+      const x = ease(range(p, .38, .68));
+      st.setProperty("--x", (x * 100).toFixed(2) + "%");
+      st.setProperty("--so", x > 0 && x < 1 ? 1 : 0);
+      // 3. Captions sit beside the screen, never on it
+      const q = Math.max(p, .0001);
+      steps.forEach((el) => el.classList.toggle("is-on", q > +el.dataset.in && q <= +el.dataset.out));
+      count.textContent = (ease(range(p, .7, .82)) * 37.13).toFixed(2);
       requestAnimationFrame(frame);
     };
     if (!reduce) requestAnimationFrame(frame);
@@ -269,33 +250,50 @@
   if (page === "allclear") {
     const film = $("#film"), text = $("#film-text");
     const loop = $("#ac-loop"), pauseBtn = $("#ac-pause");
-    if (reduce) { loop.removeAttribute("autoplay"); loop.pause(); }
+    let userPaused = false, wantPlay = false;
+    requestAnimationFrame(() => setTimeout(() => film.classList.add("is-in"), 60));
+    const setPlaying = (on) => {
+      if (on === wantPlay) return;
+      wantPlay = on;
+      if (on && !userPaused) loop.play().catch(() => {}); else if (!on) loop.pause();
+    };
     const filmFrame = () => {
       const p = progress(film);
-      const a = ease(range(p, 0, .55));
       const st = film.style;
-      st.setProperty("--ciy", lerp(24, 0, a) + "%");
-      st.setProperty("--cix", lerp(24, 0, a) + "%");
-      st.setProperty("--cr", lerp(18, 0, a) + "px");
-      st.setProperty("--vs", lerp(1.12, 1, a));
-      st.setProperty("--io", 1 - range(p, 0, .2));
-      st.setProperty("--so", range(p, .45, .7));
-      const to = range(p, .55, .78);
-      st.setProperty("--to", to);
-      if (to < .05) text.setAttribute("inert", ""); else text.removeAttribute("inert");
+      // 1. Title alone, then it recedes
+      const t = range(p, .01, .13);
+      st.setProperty("--tio", 1 - ease(t));
+      st.setProperty("--tis", lerp(1, 1.35, ease(t)));
+      // 2. Footage grows from a card to full screen and starts playing
+      const v = ease(range(p, .1, .42));
+      st.setProperty("--vo", range(p, .09, .17));
+      st.setProperty("--ciy", lerp(30, 0, v) + "%");
+      st.setProperty("--cix", lerp(30, 0, v) + "%");
+      st.setProperty("--cr", lerp(24, 0, v) + "px");
+      st.setProperty("--vs", lerp(1.15, 1, v));
+      setPlaying(p > .08 && film.getBoundingClientRect().bottom > 0);
+      // 3. Footage fades back, details come up over it
+      const f = ease(range(p, .5, .64));
+      st.setProperty("--vb", lerp(1, .32, f));
+      st.setProperty("--vsat", lerp(1, .6, f));
+      st.setProperty("--so", f);
+      st.setProperty("--to", range(p, .58, .7));
+      st.setProperty("--to2", range(p, .64, .76));
+      st.setProperty("--to3", range(p, .7, .82));
+      if (p < .62) text.setAttribute("inert", ""); else text.removeAttribute("inert");
       requestAnimationFrame(filmFrame);
     };
     if (!reduce) requestAnimationFrame(filmFrame);
 
-    const sync = () => { pauseBtn.textContent = loop.paused ? "Play" : "Pause"; pauseBtn.setAttribute("aria-pressed", String(loop.paused)); };
-    pauseBtn.addEventListener("click", () => (loop.paused ? loop.play() : loop.pause()));
+    const sync = () => { pauseBtn.textContent = loop.paused ? "Play footage" : "Pause footage"; pauseBtn.setAttribute("aria-pressed", String(loop.paused)); };
+    pauseBtn.addEventListener("click", () => { userPaused = !loop.paused; if (loop.paused) loop.play().catch(() => {}); else loop.pause(); });
     loop.addEventListener("play", sync); loop.addEventListener("pause", sync); sync();
 
     const dlg = $("#demo"), demo = $("#demo-video");
     $("#open-demo").addEventListener("click", () => { dlg.showModal(); loop.pause(); demo.play().catch(() => {}); });
     $("#close-demo").addEventListener("click", () => dlg.close());
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener("close", () => { demo.pause(); if (!reduce) loop.play().catch(() => {}); });
+    dlg.addEventListener("close", () => { demo.pause(); if (wantPlay && !userPaused) loop.play().catch(() => {}); });
 
     // 10 / 10 counts up once
     const scoreN = $("#score-n");

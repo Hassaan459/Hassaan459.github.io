@@ -26,23 +26,32 @@
   <main>
     <section class="glow" id="glow" aria-labelledby="fff-title">
       <div class="glow__frame">
-        <div class="glow__scene" aria-hidden="true">
-          <div class="plane" id="plane">
-            <div class="plane__light"></div>
-            <img class="plane__after" id="plane-after" src="assets/img/flex-after.webp" width="1885" height="906" alt="">
-            <div class="plane__tiles" id="tiles"></div>
-          </div>
-        </div>
-
         <div class="glow__top" id="glow-top">
-          <h1 id="fff-title">FixForFlex</h1>
+          <h1 id="fff-title"><span class="line"><span>FixFor</span></span><span class="line"><span>Flex</span></span></h1>
           <p>Every FAST student opens FLEX to check their marks. I rebuilt it.</p>
+          <span class="film__cue" aria-hidden="true"><i></i>Scroll to see the change</span>
         </div>
 
-        <div class="caps" aria-hidden="true">
-          <p class="cap" data-in="0.16" data-out="0.36">This is FLEX as it ships. A table of raw numbers for every assessment.</p>
-          <p class="cap" data-in="0.36" data-out="0.5">No grand total. No idea where you stand. The maths is left to you.</p>
-          <p class="cap cap--big" data-in="0.74" data-out="1.01">FixForFlex.</p>
+        <div class="stage" id="stage" aria-hidden="true">
+          <div class="stage__copy">
+            <div class="step" data-in="0" data-out="0.36">
+              <h2>This is FLEX as it ships.</h2>
+              <p>A table of raw numbers for every assessment. No grand total, no idea where you stand. The maths is left to you.</p>
+            </div>
+            <div class="step" data-in="0.36" data-out="0.7">
+              <h2>FixForFlex repaints it.</h2>
+              <p>Same page, same marks. The extension rebuilds it in your browser the moment it loads.</p>
+            </div>
+            <div class="step step--total" data-in="0.7" data-out="1.01">
+              <p class="step__num"><b id="fff-count">37.13</b><span>/ 49.99</span></p>
+              <p>Your total comes first now, with the class average and where you stand next to it.</p>
+            </div>
+          </div>
+          <div class="screen" id="screen">
+            <img class="screen__before" src="assets/img/flex-before.webp" width="1885" height="906" alt="">
+            <img class="screen__after" src="assets/img/flex-after.webp" width="1885" height="906" alt="">
+            <i class="screen__sweep"></i>
+          </div>
         </div>
 
         <div class="glow__static">
