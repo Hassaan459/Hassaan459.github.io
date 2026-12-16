@@ -48,30 +48,13 @@
     // The name splits apart as the hero scrolls away
     setTimeout(() => hero.classList.add("is-out"), 1500);
     const say = $("#say"), words = $$("#say span");
-    const show = $("#show"), track = $("#show-track");
-    const panels = $$(".panel", track), vids = $$("video", track);
-    const wide = matchMedia("(min-width: 861px)");
     const homeFrame = () => {
       hero.style.setProperty("--hx", clamp(scrollY / innerHeight));
       const lit = Math.round(range(progress(say), .05, .8) * words.length);
       words.forEach((w, i) => w.classList.toggle("is-lit", i < lit));
-      if (wide.matches) {
-        const p = progress(show);
-        track.style.transform = `translateX(${-p * (track.scrollWidth - innerWidth)}px)`;
-        show.style.setProperty("--sp", p);
-        panels.forEach((el, i) => {
-          const d = clamp(p * (panels.length - 1) - i, -1, 1);
-          const m = $(".panel__media", el);
-          m.style.setProperty("--ry", (-9 - d * 12) + "deg");
-          m.style.setProperty("--ms", 1 - Math.abs(d) * .12);
-        });
-      }
       requestAnimationFrame(homeFrame);
     };
     if (!reduce) requestAnimationFrame(homeFrame);
-    // Play the AllClear clip only while it's on screen
-    const vo = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting && !reduce) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .3 });
-    vids.forEach((v) => vo.observe(v));
   }
 
   /* ---------- Projects ring ---------- */
