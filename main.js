@@ -513,9 +513,9 @@
     const label = () => { $("#cc-load").firstChild.textContent = small.matches ? "Open the live city " : "Load the live city "; };
     label(); small.addEventListener("change", label);
     $("#cc-load").addEventListener("click", () => {
-      if (small.matches) { location.href = "codecity-app/index.html?repo=pallets/flask"; return; }
+      if (small.matches) { location.href = "https://hassaan459.github.io/codecity/?repo=pallets/flask"; return; }
       const f = document.createElement("iframe");
-      f.src = "codecity-app/index.html?repo=pallets/flask";
+      f.src = "https://hassaan459.github.io/codecity/?repo=pallets/flask";
       f.title = "CodeCity, showing pallets/flask as a 3D city";
       f.allow = "fullscreen";
       $("#cc-live").replaceChildren(f);
