@@ -13,8 +13,11 @@ const UA = { "user-agent": "Mozilla/5.0 (portfolio stats updater)", "accept-lang
 async function chrome() {
   const html = await (await fetch(CHROME, { headers: UA })).text();
   // The listing shows e.g. "152 users" and "5.0 ... 5 ratings"
-  const users = html.match(/>\s*([\d,]+)\+?\s*users?\s*</i) || html.match(/([\d,]+)\+?\s+users/i);
-  if (!users) throw new Error("Chrome: user count not found");
+  const users = html.match(/>\s*([\d,]+)\+?\s*users?\s*</i) || html.match(/([\d,]+)\+?[\s\u00a0]+users/i);
+  if (!users) {
+    const hits = [...html.matchAll(/users/gi)].slice(0, 8).map((m) => JSON.stringify(html.slice(Math.max(0, m.index - 90), m.index + 30)));
+    throw new Error("Chrome: user count not found. Page length " + html.length + ". Context: " + hits.join(" | "));
+  }
   next.chrome.users = Number(users[1].replace(/,/g, ""));
   const rating = html.match(/"ratingValue"\s*:\s*"?([\d.]+)/) || html.match(/>([\d]\.[\d])<[^>]*>[^<]*<[^>]*>\s*★?/);
   if (rating) next.chrome.rating = Number(rating[1]);
