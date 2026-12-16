@@ -379,7 +379,7 @@ p { margin: 0 0 1em; }
 .person .body { fill: var(--state, var(--warning)); stroke: #000; stroke-width: 2; }
 .person .halo { fill: var(--state, var(--warning)); fill-opacity: .18; stroke: var(--state, var(--warning)); stroke-opacity: .6; }
 .person:focus-visible .halo { stroke: #fff; stroke-width: 2; stroke-opacity: 1; }
-@media (max-width: 900px) { .zone { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .zone { grid-template-columns: minmax(0, 1fr); gap: 0; } .zone__copy { display: contents; } .zone__read { position: sticky; top: 72px; z-index: 2; background: #111113; } .zone__sound { margin-bottom: 16px; } }
 
 .notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); }
 .notes p { max-width: 60ch; }

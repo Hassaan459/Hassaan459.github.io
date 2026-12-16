@@ -375,7 +375,10 @@ body.is-exploring .hero {
      text-clipped background only paints inside it: pad the box to cover them
      and pull the margins in by the same amount so the layout doesn't move. */
   margin: -0.08em 0 calc(18px - 0.2em) -0.04em;
-  padding: 0.08em 0.04em 0.2em 0;
+  padding: 0.08em 0.06em 0.2em 0;
+  /* Size the box to the word, not the hero column: at large sizes the word
+     is wider than the column, and anything outside the box goes unpainted. */
+  width: max-content;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(76px, 13.5vw, 196px);

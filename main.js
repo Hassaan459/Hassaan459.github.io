@@ -4,6 +4,8 @@
   if (touchUI) {
     const rh = document.querySelector(".ringpage__hint"); if (rh) rh.textContent = "Swipe to spin. Tap a card to open it.";
     const th = document.querySelector("#tt-hint"); if (th) th.textContent = "Tap here to start";
+    const zp = document.querySelectorAll(".zone__copy p")[1]; if (zp) zp.textContent = "Drag the person around the car with your finger.";
+    const hw = document.querySelector("#tt-howto"); if (hw) hw.textContent = "Tap the words and start typing. The clock starts on your first letter.";
   }
   const page = document.body.dataset.page;
   const $ = (s, r = document) => r.querySelector(s);
@@ -474,20 +476,28 @@
           if (el >= DURATION) finish();
         }, 100);
       }
-      let v = input.value;
-      const prev = typed[idx] || "";
-      if (v.endsWith(" ")) {
-        v = v.trim();
-        if (v.length) { typed[idx] = v; idx++; typed[idx] = ""; keys.all++; keys.ok++; }
-        input.value = "";
-      } else {
-        if (v.length > prev.length) {
-          const k = v.length - 1, want = words[idx][k];
+      // Phone keyboards can insert a whole word (or several) at once, so split on spaces
+      const v = input.value;
+      const parts = v.split(/\s+/);
+      const endsSpace = /\s$/.test(v);
+      const partial = endsSpace ? "" : parts.pop();
+      const complete = parts.filter(Boolean);
+      let prev = typed[idx] || "";
+      const count = (s) => {
+        for (let k = prev.length; k < s.length; k++) {
+          const want = words[idx][k];
           keys.all++;
-          if (v[k] === want) keys.ok++; else if (want) misses[want] = (misses[want] || 0) + 1;
+          if (s[k] === want) keys.ok++; else if (want) misses[want] = (misses[want] || 0) + 1;
         }
-        typed[idx] = v;
+      };
+      for (const w of complete) {
+        if (idx >= words.length - 1) break;
+        count(w); typed[idx] = w; idx++; typed[idx] = ""; prev = "";
+        keys.all++; keys.ok++;
       }
+      count(partial);
+      typed[idx] = partial;
+      if (input.value !== partial) input.value = partial;
       render();
     });
     input.addEventListener("focus", () => trial.classList.add("is-focus"));
@@ -498,7 +508,12 @@
 
   /* ---------- CodeCity: load the live city on request ---------- */
   if ($("#cc-load")) {
+    // A phone screen is too small for the app inside a frame: open it full screen instead
+    const small = matchMedia("(max-width: 700px)");
+    const label = () => { $("#cc-load").firstChild.textContent = small.matches ? "Open the live city " : "Load the live city "; };
+    label(); small.addEventListener("change", label);
     $("#cc-load").addEventListener("click", () => {
+      if (small.matches) { location.href = "codecity-app/index.html?repo=pallets/flask"; return; }
       const f = document.createElement("iframe");
       f.src = "codecity-app/index.html?repo=pallets/flask";
       f.title = "CodeCity, showing pallets/flask as a 3D city";
