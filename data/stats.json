@@ -1,6 +1,13 @@
 {
-  "chrome": { "users": 152, "rating": 5.0, "ratings": 5 },
-  "firefox": { "users": 7, "downloads": 13 },
+  "chrome": {
+    "users": 152,
+    "rating": 5,
+    "ratings": 5
+  },
+  "firefox": {
+    "users": 7,
+    "downloads": 13
+  },
   "users": 165,
   "usersRounded": "160+",
   "updated": "2026-12-16"
