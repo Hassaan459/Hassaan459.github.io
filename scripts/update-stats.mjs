@@ -31,8 +31,8 @@ async function firefox() {
 const results = await Promise.allSettled([chrome(), firefox()]);
 results.forEach((r) => r.status === "rejected" && console.warn(String(r.reason)));
 
-// Combined figure: Chrome users plus Firefox installs, whichever Firefox number is larger.
-next.users = next.chrome.users + Math.max(next.firefox.users || 0, next.firefox.downloads || 0);
+// Combined figure: Chrome users plus Firefox users (average daily users). Downloads are left out.
+next.users = (next.chrome.users || 0) + (next.firefox.users || 0);
 next.usersRounded = next.users >= 10 ? `${Math.floor(next.users / 10) * 10}+` : String(next.users);
 const changed = JSON.stringify({ ...next, updated: 0 }) !== JSON.stringify({ ...old, updated: 0 });
 next.updated = new Date().toISOString().slice(0, 10);
