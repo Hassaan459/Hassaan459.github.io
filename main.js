@@ -69,7 +69,7 @@
     const auto = reduce ? 0 : 7; // degrees per second
 
     const layout = () => {
-      const cw = Math.min(560, innerWidth * (innerWidth < 640 ? .72 : .42), (innerHeight - 440) * 1.45);
+      const cw = Math.min(560, innerWidth * (innerWidth < 640 ? .72 : .42), (innerHeight - 490) * 1.45);
       ring.style.setProperty("--cw", cw + "px");
       R = Math.max(cw * .78, (cw / 2) / Math.tan(Math.PI / N) + 40);
       cards.forEach((c, i) => { c.dataset.base = i * step; });
