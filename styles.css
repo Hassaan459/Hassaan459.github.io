@@ -174,10 +174,10 @@ p { margin: 0 0 1em; }
 .social svg { width: 20px; height: 20px; }
 
 /* ---------- Projects: the ring ---------- */
-.ringpage { min-height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding-top: 92px; overflow: hidden; }
+.ringpage { min-height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding-top: 76px; overflow: hidden; }
 .ringpage__head { text-align: center; padding-inline: var(--gut); }
-.ringpage__head h1 { font-size: clamp(48px, 9vw, 140px); letter-spacing: -.055em; font-weight: 900; }
-.stage { position: relative; perspective: 1600px; perspective-origin: 50% 30%; display: grid; place-items: center; min-height: clamp(340px, 52vh, 560px); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.ringpage__head h1 { font-size: clamp(48px, min(9vw, 12vh), 140px); letter-spacing: -.055em; font-weight: 900; }
+.stage { position: relative; perspective: 1600px; perspective-origin: 50% 30%; display: grid; place-items: center; min-height: clamp(300px, 46vh, 520px); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .stage.is-drag { cursor: grabbing; }
 .ring { position: relative; width: var(--cw, 440px); aspect-ratio: 1.45; transform-style: preserve-3d; }
 .card { position: absolute; inset: 0; display: block; text-decoration: none; transform-style: preserve-3d; }
@@ -196,13 +196,13 @@ p { margin: 0 0 1em; }
 .card:hover .card__face::after, .card:focus-visible .card__face::after { opacity: 1; }
 .card:focus-visible { outline: none; }
 .floor { position: absolute; left: 50%; bottom: 4%; width: min(1100px, 120vw); height: 140px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255,255,255,.08), transparent); pointer-events: none; }
-.ringpage__now { text-align: center; padding: 8px var(--gut) 32px; }
+.ringpage__now { text-align: center; padding: 0 var(--gut) 20px; }
 .ringpage__now h2 { font-size: clamp(30px, 3.6vw, 48px); letter-spacing: -.04em; }
-.ringpage__now p { color: var(--mute); margin: 10px auto 20px; max-width: 52ch; min-height: 3.1em; }
+.ringpage__now p { color: var(--mute); margin: 8px auto 16px; max-width: 52ch; min-height: 3.1em; }
 .ringpage__ctrl { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
 .round { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--ink); font: 600 18px/1 var(--font); cursor: pointer; display: grid; place-items: center; }
 .round:hover { background: rgba(255,255,255,.08); }
-.ringpage__hint { font-size: 14px; color: var(--mute); margin-top: 14px; }
+.ringpage__hint { font-size: 14px; color: var(--mute); margin-top: 10px; }
 
 /* ---------- Project pages: shared ---------- */
 .p-hero { min-height: 92svh; display: grid; align-content: end; padding-bottom: clamp(40px, 7vh, 80px); padding-top: 120px; }
