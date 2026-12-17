@@ -154,7 +154,8 @@ body:has(.contact--page) main { flex: 1; display: grid; }
 }
 
 /* ---------- Contact ---------- */
-.reach { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.reach { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.reach li:nth-child(n+3) { border-top: 1px solid var(--line); }
 .reach a { display: flex; align-items: center; gap: 16px; padding: 22px 20px 22px 0; text-decoration: none; transition: color .2s; }
 .reach svg { width: 28px; height: 28px; flex: none; color: var(--mute); transition: color .2s; }
 .reach span { display: grid; gap: 2px; font-size: clamp(16px, 1.4vw, 19px); overflow-wrap: anywhere; }
