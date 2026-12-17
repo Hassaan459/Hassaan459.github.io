@@ -58,6 +58,52 @@
   /* ---------- Home ---------- */
   if (page === "home") {
     requestAnimationFrame(() => setTimeout(() => $(".cover").classList.add("is-in"), 60));
+
+    // Proof strip: count up once the hero is in. FixForFlex users come live from data/stats.json.
+    const counters = $$(".proof [data-count]");
+    const countUp = () => counters.forEach((el) => {
+      const to = +el.dataset.count;
+      if (reduce) { el.textContent = to; return; }
+      const t0 = performance.now(), dur = to > 20 ? 1600 : 900;
+      const tick = (t) => { const k = clamp((t - t0) / dur); el.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); };
+      el.textContent = 0; requestAnimationFrame(tick);
+    });
+    const usersEl = $('.proof [data-proof="users"]');
+    const statsReady = fetch("data/stats.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((s) => {
+      const n = s && parseInt(s.usersRounded, 10); if (n && usersEl) usersEl.dataset.count = n;
+    }).catch(() => {});
+    Promise.race([statsReady, new Promise((r) => setTimeout(r, 700))]).then(() => setTimeout(countUp, reduce ? 0 : 300));
+
+    // Tagline typed out like a TypeTracker test, one slip included, with a live wpm readout.
+    const line = $("#typeline"), wpmEl = $("#wpm"), accEl = $("#acc");
+    if (line && !reduce) {
+      const text = line.textContent;
+      line.setAttribute("aria-label", text);
+      line.innerHTML = "";
+      const chars = [...text].map((c) => { const s = document.createElement("span"); s.className = "ch"; s.setAttribute("aria-hidden", "true"); s.textContent = c; line.append(s); return s; });
+      const typoAt = text.indexOf("software") + 6; // "softwa" then a wrong key, then backspace
+      let i = 0, keys = 0, bad = 0, t0 = 0, slipped = false;
+      const caret = (k) => { chars.forEach((c) => c.classList.remove("caret")); if (chars[k]) chars[k].classList.add("caret"); };
+      const show = () => {
+        const min = (performance.now() - t0) / 60000;
+        if (i > 8) wpmEl.textContent = String(Math.round(i / 5 / min)).padStart(3, "0");
+        accEl.textContent = Math.round(((keys - bad) / Math.max(1, keys)) * 100) + "%";
+      };
+      const step = () => {
+        if (i === typoAt && !slipped) {
+          slipped = true; keys++; bad++;
+          const c = chars[i]; const real = c.textContent; c.textContent = "e"; c.classList.add("bad"); caret(i + 1); show();
+          setTimeout(() => { c.textContent = real; c.classList.remove("bad"); caret(i); setTimeout(step, 140); }, 320);
+          return;
+        }
+        chars[i].classList.add("on"); i++; keys++; caret(i); show();
+        if (i >= chars.length) { line.classList.add("done"); const end = document.createElement("span"); end.className = "ch on caret"; line.append(end); return; }
+        const c = text[i - 1];
+        setTimeout(step, 55 + Math.random() * 60 + (c === " " ? 50 : 0) + (c === "," ? 120 : 0));
+      };
+      caret(0);
+      setTimeout(() => { t0 = performance.now(); step(); }, 1100);
+    }
   }
 
   /* ---------- Projects ring ---------- */
