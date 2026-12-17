@@ -32,12 +32,17 @@
   $$(".rise").forEach((el) => riseObs.observe(el));
 
   // Live FixForFlex numbers, refreshed daily by a GitHub Action (data/stats.json)
-  if ($("[data-stat]")) {
+  if ($("[data-stat], [data-what-users]")) {
     fetch("data/stats.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((s) => {
       if (!s) return;
       const date = s.updated ? new Date(s.updated + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
       const vals = { users: s.usersRounded, rating: s.chrome && s.chrome.rating != null ? s.chrome.rating.toFixed(1) : null, ratings: s.chrome && s.chrome.ratings, updated: date };
       $$("[data-stat]").forEach((el) => { const v = vals[el.dataset.stat]; if (v != null && v !== "") el.textContent = v; });
+      // Ring cards carry their blurb in data-what; swap the live count in there too.
+      if (vals.users) $$("[data-what-users]").forEach((el) => {
+        const old = el.dataset.what; el.dataset.what = old.replace(/\d[\d,]*\+/, vals.users);
+        const now = $("#now-what"); if (now && now.textContent === old) now.textContent = el.dataset.what;
+      });
     }).catch(() => {});
   }
 
