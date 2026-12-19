@@ -1,5 +1,5 @@
 // Fetches FixForFlex's public user numbers and writes data/stats.json.
-// Run daily by .github/workflows/update-stats.yml. If a source fails, its last good numbers are kept.
+// Run on a schedule by .github/workflows/update-stats.yml. If a source fails, its last good numbers are kept.
 import fs from "node:fs";
 
 const FILE = new URL("../data/stats.json", import.meta.url);

@@ -10,7 +10,7 @@ A static site (HTML, CSS and plain JavaScript, no build step).
 
 ## Live user count
 
-`data/stats.json` holds FixForFlex's user numbers. `.github/workflows/update-stats.yml` runs `scripts/update-stats.mjs` every day at 06:00 Pakistan time: it reads the Chrome Web Store listing and the Firefox Add-ons API, keeps the last good numbers if a source fails, and commits the file. The site shows Chrome users plus Firefox installs, rounded down to the nearest ten (for example "160+"). Run it by hand from the Actions tab with "Run workflow".
+`data/stats.json` holds FixForFlex's user numbers. `.github/workflows/update-stats.yml` runs `scripts/update-stats.mjs` every 10 minutes. It reads the Chrome Web Store listing and the Firefox Add-ons API, keeps the last good numbers if a source fails, and commits the file. The site shows Chrome users plus Firefox average daily users, rounded down to the nearest ten (for example "160+"). Run it by hand from the Actions tab with "Run workflow".
 
 ## Run it locally
 

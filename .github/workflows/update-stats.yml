@@ -2,7 +2,7 @@ name: Update FixForFlex stats
 
 on:
   schedule:
-    - cron: "17 */6 * * *"   # every 6 hours (the Chrome store count changes during the day)
+    - cron: "7-59/10 * * * *"  # Every 10 minutes, offset from the top of the hour
   workflow_dispatch:
 
 permissions:

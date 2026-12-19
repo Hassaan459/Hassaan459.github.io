@@ -31,7 +31,7 @@
   }, { threshold: 0.15 });
   $$(".rise").forEach((el) => riseObs.observe(el));
 
-  // Live FixForFlex numbers, refreshed daily by a GitHub Action (data/stats.json)
+  // Live FixForFlex numbers, refreshed by a scheduled GitHub Action (data/stats.json)
   if ($("[data-stat], [data-what-users]")) {
     fetch("data/stats.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((s) => {
       if (!s) return;
