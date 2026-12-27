@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FixForFlex | Hassaan Tariq</title>
-  <meta name="claude:search" content="A project page for a browser extension that redesigns a university student portal. Scrolling tilts the old blue portal into view in 3D, shatters it into flying pieces and reveals the dark redesign, followed by a working grade planner, a feature list and screenshots.">
-  <meta name="description" content="FixForFlex rebuilds FLEX, the FAST-NUCES student portal: correct totals, a grade planner, attendance, GPA tools and marks alerts.">
-  <meta property="og:image" content="assets/img/flex-after.webp">
+  <meta name="claude:search" content="A project page for FixForFlex, an unofficial browser extension for FAST-NUCES students, with a scroll-driven interface repaint, feature overview, screenshots and interactive grade-planner demonstration.">
+  <meta name="description" content="FixForFlex reimagines the FAST-NUCES student portal with academic insights, grade and GPA planning, attendance, notifications, show-up schedules and a complete interface redesign.">
+  <meta property="og:image" content="assets/img/fixforflex-thumbnail.svg?v=20261227h">
   <meta name="theme-color" content="#000000">
   <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/flex-before.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=20261220a">
+  <link rel="stylesheet" href="styles.css?v=20261227c">
   <link rel="icon" href="assets/img/fixforflex-icon.png">
 </head>
 <body data-page="fixforflex">
@@ -19,7 +19,7 @@
     <a class="top__name" href="index.html">Home</a>
     <nav aria-label="Main">
       <a href="projects.html">Projects</a>
-      <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="hassaan_tariq_resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a href="contact.html">Contact</a>
     </nav>
   </header>
@@ -28,37 +28,53 @@
     <section class="glow" id="glow" aria-labelledby="fff-title">
       <div class="glow__frame">
         <div class="glow__top" id="glow-top">
-          <span class="glow__flagship">Flagship project</span>
           <h1 id="fff-title"><span class="line"><span>FixFor</span></span><span class="line"><span>Flex</span></span></h1>
-          <p>Every FAST student opens FLEX to check their marks. I rebuilt it.</p>
+          <p class="glow__tagline">The FLEX experience, reimagined.</p>
+          <p class="glow__intro">An unofficial browser extension for FAST-NUCES students, bringing academic tools and a redesigned interface into the portal they use every day.</p>
+          <div class="p-hero__links glow__links">
+            <a class="btn btn--lime" href="https://chromewebstore.google.com/detail/fixforflex/lpoiadgibcikiljlhhaampdcbdnjicga" target="_blank" rel="noopener">Add to Chrome</a>
+            <a class="btn" href="https://addons.mozilla.org/addon/fixforflex/" target="_blank" rel="noopener">Add to Firefox</a>
+          </div>
           <span class="film__cue" aria-hidden="true"><i></i>Scroll to see the change</span>
         </div>
 
         <div class="repaint" id="repaint" aria-hidden="true">
           <div class="repaint__copy">
             <div class="step" data-in="0" data-out="0.36">
-              <h2>This is FLEX as it ships.</h2>
-              <p>A table of raw numbers for every assessment. No grand total, no idea where you stand. The maths is left to you.</p>
+              <h2>One portal for university life.</h2>
+              <p>From academic records to everyday administrative tasks, FLEX is where students spend much of their university life.</p>
             </div>
             <div class="step" data-in="0.36" data-out="0.7">
-              <h2>FixForFlex repaints it.</h2>
-              <p>Same page, same marks. The extension rebuilds it in your browser the moment it loads.</p>
+              <h2>A new look, throughout FLEX.</h2>
+              <p>A cohesive light and dark interface brings clarity to the existing portal, from marks and transcripts to fees and reports.</p>
             </div>
-            <div class="step step--total" data-in="0.7" data-out="1.01">
-              <p class="step__num"><b id="fff-count">37.13</b><span>/ 49.99</span></p>
-              <p>Your total comes first now, with the class average and where you stand next to it.</p>
+            <div class="step step--overview" data-in="0.7" data-out="1.01">
+              <h2>Tools for the whole semester.</h2>
+              <p>Understand results, plan ahead, track attendance and stay up to date, all within FLEX.</p>
             </div>
           </div>
           <div class="screen" id="screen">
             <img class="screen__before" src="assets/img/flex-before.webp" width="1885" height="906" alt="">
             <img class="screen__after" src="assets/img/flex-after.webp" width="1885" height="906" alt="">
             <i class="screen__sweep"></i>
+            <div class="screen__overview">
+              <figure><img src="assets/img/1-marks-dark.webp" width="1280" height="800" alt=""><figcaption>Academic insights</figcaption></figure>
+              <figure><img src="assets/img/2-grade-planner.png" width="1280" height="800" alt=""><figcaption>Grade planning</figcaption></figure>
+              <figure><img src="assets/img/4-attendance-light.webp" width="1280" height="800" alt=""><figcaption>Attendance</figcaption></figure>
+              <figure><img src="assets/img/5-popup.webp" width="1280" height="800" alt=""><figcaption>Notifications &amp; sign-in</figcaption></figure>
+            </div>
           </div>
         </div>
 
         <div class="glow__static">
           <figure><img src="assets/img/flex-before.webp" width="1885" height="906" alt="The FLEX Marks page as it ships: a blue header and a table of raw Lab Work marks." loading="lazy"><figcaption>FLEX as it ships</figcaption></figure>
-          <figure><img src="assets/img/flex-after.webp" width="1885" height="906" alt="The same page with FixForFlex: a dark layout with a grand total of 37.13 out of 49.99 and the class average." loading="lazy"><figcaption>With FixForFlex</figcaption></figure>
+          <figure><img src="assets/img/flex-after.webp" width="1885" height="906" alt="The same page redesigned by FixForFlex in dark mode." loading="lazy"><figcaption>With FixForFlex</figcaption></figure>
+          <div class="glow__static-overview">
+            <figure><img src="assets/img/1-marks-dark.webp" width="1280" height="800" alt="Redesigned marks page in dark mode" loading="lazy"><figcaption>Academic insights</figcaption></figure>
+            <figure><img src="assets/img/2-grade-planner.png" width="1280" height="800" alt="Grade planner in the extension" loading="lazy"><figcaption>Grade planning</figcaption></figure>
+            <figure><img src="assets/img/4-attendance-light.webp" width="1280" height="800" alt="Attendance records in light mode" loading="lazy"><figcaption>Attendance</figcaption></figure>
+            <figure><img src="assets/img/5-popup.webp" width="1280" height="800" alt="Extension toolbar settings" loading="lazy"><figcaption>Notifications &amp; sign-in</figcaption></figure>
+          </div>
         </div>
       </div>
     </section>
@@ -66,8 +82,8 @@
     <section class="wrap block" id="details" aria-label="About FixForFlex">
       <div class="p-hero__meta rise" style="margin-top:0">
         <div>
-          <p class="big">FLEX lists raw numbers and leaves the maths to you. FixForFlex does the maths and puts the answer first.</p>
-          <p class="users"><b data-stat="users">180+</b> students use it. Rated <b data-stat="rating">5.0</b> on the Chrome Web Store from <span data-stat="ratings">5</span> reviews. <span class="mute">Last updated on <span data-stat="updated">16 Dec 2026</span>.</span></p>
+          <p class="big">FixForFlex brings academic insights, planning tools and everyday improvements directly into FLEX. It is built by a student for the experience of using the portal throughout a semester.</p>
+          <p class="users"><b data-stat="users">180+</b> students use it. Rated <b data-stat="rating">5.0</b> on the Chrome Web Store from <span data-stat="ratings">5</span> reviews.</p>
         </div>
         <div class="p-hero__links">
           <a class="btn btn--lime" href="https://chromewebstore.google.com/detail/fixforflex/lpoiadgibcikiljlhhaampdcbdnjicga" target="_blank" rel="noopener">Add to Chrome</a>
@@ -76,12 +92,26 @@
       </div>
     </section>
 
-    <section class="wrap" aria-label="Grade planner and features">
+    <section class="wrap fff-capabilities" aria-labelledby="capabilities-title">
+      <h2 id="capabilities-title">Across the student portal</h2>
+      <dl class="facts">
+        <div><dt>Academic insights and marks</dt><dd>Course and assessment totals, class averages, minimums and maximums help students understand their results.</dd></div>
+        <div><dt>Grade, GPA and CGPA planning</dt><dd>Estimate grades with hypothetical marks and scaling, explore SGPA and CGPA scenarios, plan for a target CGPA and see the effect of retaking courses.</dd></div>
+        <div><dt>Attendance tracking</dt><dd>See attendance percentages and remaining allowed absences for each course.</dd></div>
+        <div><dt>Marks and final-grade notifications</dt><dd>Opt in to alerts when marks change or final grades are published or updated, even while FLEX is closed.</dd></div>
+        <div><dt>Personalized exam show-up schedules</dt><dd>For Islamabad campus students, published show-up dates, times and venues are matched to enrolled courses and sections on the device.</dd></div>
+        <div><dt>Automatic sign-in and session management</dt><dd>Keep the session active and, with saved credentials, sign back in automatically when FLEX ends it.</dd></div>
+        <div><dt>Light and dark interface redesign</dt><dd>A consistent, readable interface across FLEX, including reports, fees and requests.</dd></div>
+        <div><dt>Everyday academic tasks</dt><dd>See semester credit hours and estimated fees, and fill course feedback answers for review before submitting.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap block" aria-labelledby="planner-title">
       <div class="split">
         <form class="planner" id="planner" aria-labelledby="planner-title" onsubmit="return false">
           <div class="planner__head">
             <h3 id="planner-title">Try the grade planner</h3>
-            <p>Change a mark or enter a final exam score. It's the same maths FixForFlex runs inside FLEX.</p>
+            <p>Change a sample mark or enter a final exam score to explore an estimated grade.</p>
           </div>
           <div class="planner__rows">
             <label class="prow"><span>Assignment</span><input inputmode="decimal" data-max="10" value="9.13"><span class="of">/ 10</span></label>
@@ -97,28 +127,25 @@
           <p class="planner__need" id="p-need"></p>
         </form>
 
-        <dl class="facts">
-          <div><dt>Marks</dt><dd>Correct course and grand totals, and where you stand against the class average, minimum and maximum.</dd></div>
-          <div><dt>Grade planner</dt><dd>Type marks for exams you haven't taken and watch your total and estimated grade change.</dd></div>
-          <div><dt>Attendance</dt><dd>How many absences you have left in each course.</dd></div>
-          <div><dt>Transcript</dt><dd>What-if SGPA and CGPA, a target CGPA, and what a retake would do.</dd></div>
-          <div><dt>Alerts</dt><dd>An optional notification when your marks change, even while FLEX is closed.</dd></div>
-          <div><dt>Stays signed in</dt><dd>Keeps your FLEX session alive and signs you back in when it ends.</dd></div>
-          <div><dt>Every page</dt><dd>A readable theme in light and dark across FLEX, from fees to the PLO report.</dd></div>
-          <div><dt>Privacy</dt><dd>No server and no analytics. It runs in your browser and only talks to FLEX.</dd></div>
-        </dl>
+        <div class="fff-demo-copy">
+          <h2>Plan ahead, inside FLEX.</h2>
+          <p>The grade planner is one part of FixForFlex's academic toolkit. This interactive example uses sample marks to show how changing an upcoming score affects your estimated result.</p>
+          <figure><img src="assets/img/2-grade-planner.png" width="1280" height="800" loading="lazy" alt="The grade planner running inside FixForFlex"><figcaption>The grade planner inside FLEX</figcaption></figure>
+        </div>
       </div>
     </section>
 
     <section class="wrap block" aria-labelledby="shots-title">
       <div class="rail-head">
-        <h2 id="shots-title">Inside FLEX</h2>
+        <h2 id="shots-title">Inside FixForFlex</h2>
         <div class="rail__nav">
           <button class="round" type="button" data-rail="-1" aria-label="Previous screenshot">&larr;</button>
           <button class="round" type="button" data-rail="1" aria-label="Next screenshot">&rarr;</button>
         </div>
       </div>
       <div class="rail" id="rail" tabindex="0" aria-label="FixForFlex screenshots">
+        <figure><img src="assets/img/1-marks-dark.webp" width="1280" height="800" loading="lazy" alt="Redesigned marks page in dark mode"><figcaption>Academic insights, dark mode</figcaption></figure>
+        <figure><img src="assets/img/2-grade-planner.png" width="1280" height="800" loading="lazy" alt="Grade planning within FLEX"><figcaption>Grade planning</figcaption></figure>
         <figure><img src="assets/img/3-grade-chart-light.webp" width="1280" height="800" loading="lazy" alt="Marks page in light mode with the grade chart open."><figcaption>Grade chart, light mode</figcaption></figure>
         <figure><img src="assets/img/4-attendance-light.webp" width="1280" height="800" loading="lazy" alt="Attendance page showing 79% attendance and that no absences are left."><figcaption>Attendance, with absences left</figcaption></figure>
         <figure><img src="assets/img/5-popup.webp" width="1280" height="800" loading="lazy" alt="The toolbar popup with switches for notifications, staying signed in and dark mode."><figcaption>The toolbar popup</figcaption></figure>
@@ -129,7 +156,12 @@
       <div class="notes">
         <div class="rise">
           <h2>Why I built it</h2>
-          <p>FLEX is the portal every FAST student has to use, and it's frustrating. It lists your marks as raw numbers with no grand total, so working out where you stand is left to you. Nothing tells you when new marks go up either, so you keep logging back in to check. I built FixForFlex to fix that for myself. <b data-stat="users">180+</b> users.</p>
+          <p>I was tired of opening FLEX again and again to check if new marks had been uploaded, so I built a small extension to notify me. Then I thought, why not fix the other things that frustrated me about FLEX? One improvement led to another, and what started as a personal tool gradually became FixForFlex, a product used by hundreds of fellow FAST students.</p>
+        </div>
+        <div class="rise">
+          <h2>Privacy</h2>
+          <p>Personal FLEX data stays in your browser. Saved credentials are used only on FLEX's own sign-in page. The extension downloads published show-up schedules from its Cloudflare service and matches them locally. The optional Android app survey sends your answer and a random vote ID to that service. FixForFlex uses no analytics or tracking.</p>
+          <a href="https://github.com/Hassaan459/FixForFlex/blob/main/PRIVACY.md" target="_blank" rel="noopener">Read the privacy policy</a>
         </div>
       </div>
     </section>
@@ -146,7 +178,7 @@
       <li><a href="https://www.linkedin.com/in/hassaan-tariq-774775312/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
     </ul>
   </footer>
-  <script src="main.js?v=20261217d" defer></script>
+  <script src="main.js?v=20261227c" defer></script>
   <script data-goatcounter="https://hassaantariq.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

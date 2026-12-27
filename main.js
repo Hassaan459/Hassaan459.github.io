@@ -236,7 +236,7 @@
 
   /* ---------- FixForFlex: the glow-up ---------- */
   if (page === "fixforflex") {
-    const glow = $("#glow"), steps = $$(".step"), count = $("#fff-count");
+    const glow = $("#glow"), steps = $$(".step"), hero = $("#glow-top");
     requestAnimationFrame(() => setTimeout(() => glow.classList.add("is-in"), 60));
     const frame = () => {
       const p = progress(glow);
@@ -245,6 +245,7 @@
       const t = ease(range(p, .01, .12));
       st.setProperty("--tio", 1 - t);
       st.setProperty("--tis", lerp(1, 1.3, t));
+      hero.inert = t > .9;
       st.setProperty("--sto", ease(range(p, .08, .2)));
       // 2. A lime line sweeps across and repaints FLEX into FixForFlex
       const x = ease(range(p, .38, .68));
@@ -253,7 +254,7 @@
       // 3. Captions sit beside the screen, never on it
       const q = Math.max(p, .0001);
       steps.forEach((el) => el.classList.toggle("is-on", q > +el.dataset.in && q <= +el.dataset.out));
-      count.textContent = (ease(range(p, .7, .82)) * 37.13).toFixed(2);
+      st.setProperty("--overview", ease(range(p, .70, .80)));
       requestAnimationFrame(frame);
     };
     if (!reduce) requestAnimationFrame(frame);
