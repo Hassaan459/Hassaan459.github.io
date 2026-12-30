@@ -1,6 +1,6 @@
 {
   "chrome": {
-    "users": 256,
+    "users": 265,
     "rating": 5,
     "ratings": 5
   },
@@ -8,7 +8,7 @@
     "users": 9,
     "downloads": 7
   },
-  "users": 265,
-  "usersRounded": "260+",
+  "users": 274,
+  "usersRounded": "270+",
   "updated": "2026-12-30"
 }
