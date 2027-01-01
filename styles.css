@@ -154,6 +154,14 @@ p { margin: 0 0 1em; }
 .feature__text p:last-child { color: var(--mute); margin: 18px 0 0; max-width: 34ch; font-size: clamp(17px, 1.4vw, 19px); }
 .feature__text b { color: var(--ink); }
 .feature__card:hover h2 { text-decoration: underline; text-decoration-thickness: .04em; text-underline-offset: .12em; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); margin-top: clamp(48px, 6vw, 80px); }
+.trio__card { text-decoration: none; }
+.trio__card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+.trio__card:hover img, .trio__card:focus-visible img { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--accent); }
+.trio__card h3 { margin: 20px 0 0; font-size: clamp(26px, 2.6vw, 38px); font-weight: 900; letter-spacing: -.045em; line-height: 1; color: var(--accent); }
+.trio__card p { margin: 10px 0 0; color: var(--mute); font-size: 17px; max-width: 34ch; }
+@media (max-width: 760px) { .trio { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+@media (prefers-reduced-motion: reduce) { .trio__card img { transition: none; } }
 .feature__more { margin: clamp(28px, 4vw, 44px) 0 0; color: var(--mute); font-size: 18px; }
 .feature__more a { color: var(--ink); font-weight: 600; }
 .talk { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-block: clamp(36px, 5vw, 56px); border-top: 1px solid var(--line); }
