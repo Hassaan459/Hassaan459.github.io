@@ -1,14 +1,14 @@
 {
   "chrome": {
-    "users": 275,
+    "users": 280,
     "rating": 5,
     "ratings": 5
   },
   "firefox": {
     "users": 10,
-    "downloads": 7
+    "downloads": 5
   },
-  "users": 285,
-  "usersRounded": "280+",
+  "users": 290,
+  "usersRounded": "290+",
   "updated": "2027-01-01"
 }
